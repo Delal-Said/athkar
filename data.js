@@ -216,7 +216,7 @@ window.ADHKAR = [
     title: "Det finns ingen gud värd dyrkan förutom Allah",
     count: 10,
     ar: { a: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ" },
-    sv: { a: "Det finns ingen gud utom Allah, den Ende, utan partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt." },
+    sv: { a: "Det finns ingen gud värd dyrkan förutom Allah, den Ende, utan partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt." },
     fadl: "Den som säger detta tio gånger får belöning som om han befriat fyra slavar av Ismails ättlingar. Den som säger det hundra gånger om dagen får belöning som för tio befriade slavar, hundra goda gärningar skrivs för honom, hundra synder raderas, och han är skyddad mot Satan hela den dagen.",
     source: "Muslim 2693, al-Bukhari 3293, Muslim 2691."
   },
