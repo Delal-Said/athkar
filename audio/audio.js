@@ -1,0 +1,48 @@
+// Inspelat ljud för varje dhikr (id i data.js → fil i den här mappen).
+// Källa: Hisn al-Muslims officiella ljud (hisnmuslim.com), hämtat via det öppna
+// projektet Islamic-Pro-azkar-API (MIT-licens, se LICENSE-Islamic-Pro-azkar-API.txt).
+// Filerna är omkodade till mono 64 kbit/s, och uppläsarens angivelse av antal gånger
+// (t.ex. "ثلاث مرات") i slutet är bortklippt. bika-m.mp3 är kvällsversionen ur samma inspelning.
+// ikhlas/falaq/nas är delade ur en gemensam inspelning vid pauserna före varje basmala.
+//
+// Inspelningarna läser morgonversionen. För ad'iyah där kvällsversionen har andra ord
+// (t.ex. أمسينا i stället för أصبحنا) visas en kort förklaring på kvällen.
+window.AUDIO = {
+  kursi: "kursi.mp3",
+  ikhlas: "ikhlas.mp3",
+  falaq: "falaq.mp3",
+  nas: "nas.mp3",
+  mulk: "mulk.mp3",
+  bika: { s: "bika.mp3", m: "bika-m.mp3" },
+  istighfar: "istighfar.mp3",
+  ushhiduk: "ushhiduk.mp3",
+  nima: "nima.mp3",
+  afini: "afini.mp3",
+  hasbi: "hasbi.mp3",
+  afw: "afw.mp3",
+  alim: "alim.mp3",
+  bismillah: "bismillah.mp3",
+  raditu: "raditu.mp3",
+  hayy: "hayy.mp3",
+  khayr: "khayr.mp3",
+  fitra: "fitra.mp3",
+  subhan100: "subhan100.mp3",
+  tahlil: "tahlil.mp3",
+  adada: "adada.mp3",
+  ilm: "ilm.mp3",
+  tawba: "tawba.mp3",
+  kalimat: "kalimat.mp3",
+  salat: "salat.mp3"
+};
+
+// Visas under ljudknappen i vissa fall.
+window.AUDIO_NOTES = {
+  all: {},
+  m: {
+    mulk: "Inspelningen är morgonversionen. På kvällen säger du أَمْسَيْنَا وَأَمْسَى (amsayna wa amsa) och هَذِهِ اللَّيْلَةِ (denna natt), som i texten ovan.",
+    ushhiduk: "Inspelningen är morgonversionen. På kvällen säger du أَمْسَيْتُ (amsaytu) i stället för أَصْبَحْتُ.",
+    nima: "Inspelningen är morgonversionen. På kvällen säger du أَمْسَى (amsa) i stället för أَصْبَحَ.",
+    khayr: "Inspelningen är morgonversionen. På kvällen säger du أَمْسَيْنَا och هَذِهِ اللَّيْلَةِ (denna natt), som i texten ovan.",
+    fitra: "Inspelningen är morgonversionen. På kvällen säger du أَمْسَيْنَا (amsayna) i stället för أَصْبَحْنَا."
+  }
+};

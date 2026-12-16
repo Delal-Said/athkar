@@ -1,0 +1,33 @@
+// Avslutning när alla adhkar är gjorda: en du'a till läsaren och glada budskap.
+// "id" visar budskapet bara om den dhikren är gjord.
+window.FINISH = {
+  s: {
+    title: "Din morgon är omsluten av dhikr",
+    ar: "حَفِظَكُمُ اللَّهُ فِي يَوْمِكُمْ، وَتَقَبَّلَ مِنْكُمْ ذِكْرَكُمْ، وَمَلَأَ قُلُوبَكُمْ نُورًا وَطُمَأْنِينَةً",
+    sv: "Må Allah skydda dig under hela din dag, ta emot din dhikr och fylla ditt hjärta med ljus och ro.",
+    lead: "Glada budskap för dig i dag, in sha Allah:",
+    news: [
+      { id: "kursi", t: "Du läste Ayat al-Kursi – den som läser den på morgonen skyddas mot jinner tills kvällen.", src: "al-Hakim, Sahih at-Targhib 662" },
+      { id: "nas", t: "Du läste de tre skyddssurorna tre gånger – Profeten ﷺ sa att de räcker för dig mot allt.", src: "Abu Dawud 5082" },
+      { id: "bismillah", t: "Du sa ”I Allahs namn, med vars namn ingenting kan skada” – ingen plötslig olycka ska drabba dig före kvällen.", src: "Abu Dawud 5088" },
+      { id: "hasbi", t: "Du sa ”Allah räcker för mig” – Allah räcker för dig i allt som oroar dig.", src: "Abu Dawud 5081" },
+      { id: "istighfar", t: "Du sa Sayyid al-Istighfar – den som säger den med övertygelse och dör samma dag hör till Paradisets folk.", src: "al-Bukhari 6306" }
+    ],
+    close: "Gå ut i din dag med ett lugnt hjärta. Du har lämnat den i Allahs händer."
+  },
+  m: {
+    title: "Din kväll är omsluten av dhikr",
+    ar: "حَفِظَكُمُ اللَّهُ فِي لَيْلَتِكُمْ، وَتَقَبَّلَ مِنْكُمْ ذِكْرَكُمْ، وَأَنَامَكُمْ فِي أَمْنٍ وَسَكِينَةٍ",
+    sv: "Må Allah skydda dig under hela din natt, ta emot din dhikr och låta dig vila i trygghet och frid.",
+    lead: "Glada budskap för dig i kväll, in sha Allah:",
+    news: [
+      { id: "kursi", t: "Du läste Ayat al-Kursi – den som läser den på kvällen skyddas mot jinner tills morgonen.", src: "al-Hakim, Sahih at-Targhib 662" },
+      { id: "nas", t: "Du läste de tre skyddssurorna tre gånger – Profeten ﷺ sa att de räcker för dig mot allt.", src: "Abu Dawud 5082" },
+      { id: "kalimat", t: "Du sökte skydd i Allahs fullkomliga ord – ingenting ska skada dig i natt.", src: "Muslim 2709" },
+      { id: "bismillah", t: "Du sa ”I Allahs namn, med vars namn ingenting kan skada” – ingen plötslig olycka ska drabba dig före morgonen.", src: "Abu Dawud 5088" },
+      { id: "istighfar", t: "Du sa Sayyid al-Istighfar – den som säger den med övertygelse och dör samma natt hör till Paradisets folk.", src: "al-Bukhari 6306" }
+    ],
+    close: "Vila med ett lugnt hjärta. Du har lämnat natten i Allahs händer."
+  },
+  verse: { ar: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾", sv: "Sannerligen, i åminnelsen av Allah finner hjärtan ro. (Koranen 13:28)" }
+};
