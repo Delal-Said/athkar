@@ -9,9 +9,9 @@ window.ADHKAR = [
     title: "Ayat al-Kursi",
     count: 1,
     ar: { a: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾" },
-    sv: { a: "Jag söker skydd hos Allah mot den förbannade Satan.\nAllah – det finns ingen gud värd dyrkan förutom Han, den Levande, den som håller allt uppe. Han blir aldrig trött och sover aldrig. Allt i himlarna och på jorden tillhör Honom. Ingen kan be för någon hos Honom utan Hans tillåtelse. Han vet allt som har hänt och allt som ska hända, och människor vet bara det lilla Han låter dem veta. Hans Kursi är större än himlarna och jorden, och det är inte tungt för Honom att ta hand om dem. Han är den Högste, den Väldige. (Koranen 2:255)" },
+    sv: { a: "Jag söker skydd hos Allah mot den förbannade Satan.\nGud – ingen är värd dyrkan utom han, den Levande, alltings Upprätthållare. Varken slummer eller sömn drabbar honom. Allt i himlarna och på jorden tillhör honom. Vem kan medla hos honom utan hans tillåtelse? Han känner till allt som har skett i deras förflutna och allt som ska ske i deras framtid. De kan inte omfatta något av hans kunskap, annat än det han själv vill göra tillgängligt. Hans fotpall omsluter himlarna och jorden, och det tynger honom inte att bevara dem. Han är den Höge, den Väldige. (Koranen 2:255)" },
     fadl: "Den som läser Ayat al-Kursi på morgonen är skyddad mot jinner tills det blir kväll. Den som läser den på kvällen är skyddad tills det blir morgon.",
-    source: "al-Hakim (1/562), an-Nasa'i i 'Amal al-Yawm wal-Layla. Bedömd som autentisk av al-Albani (Sahih at-Targhib 662)."
+    source: "al-Hakim (1/562), an-Nasa'i i 'Amal al-Yawm wal-Layla. Bedömd som autentisk av al-Albani (Sahih at-Targhib 662). Svensk översättning av versen: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
   {
     id: "ikhlas",
