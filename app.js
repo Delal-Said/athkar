@@ -42,6 +42,14 @@
     layoutFocus();
   }
 
+
+  // Vibration (fungerar på Android; iPhone tillåter inte vibration från webbappar)
+  const canVibrate = typeof navigator.vibrate === "function";
+  function buzz(pattern) {
+    if (!settings.vibrate || !canVibrate) return;
+    try { navigator.vibrate(pattern); } catch (e) {}
+  }
+
   // ---------- Morgon eller kväll ----------
   // Morgon från kl. 03 till 14:59, annars kväll.
   const h = new Date().getHours();
@@ -274,7 +282,7 @@
   function markDone(el, x) {
     if ((progress[x.id] || 0) >= x.count) return; // redan klar
     progress[x.id] = x.count;
-    if (settings.vibrate && navigator.vibrate) navigator.vibrate([30, 60, 30]);
+    buzz([60, 80, 60]);
     store.set(progKey(), progress);
     setCounter(el, x);
     completed(el, x);
@@ -324,7 +332,7 @@
       if (md) { md.hidden = false; md.classList.remove("confirmed", "pulse"); }
     } else {
       progress[x.id] = c + 1;
-      if (settings.vibrate && navigator.vibrate) navigator.vibrate(progress[x.id] >= x.count ? [20, 90, 35] : 10);
+      buzz(progress[x.id] >= x.count ? [60, 80, 60] : 35);
     }
     store.set(progKey(), progress);
     setCounter(el, x);
@@ -387,7 +395,7 @@
     list.appendChild(el);
     fillFinish(el);
     updateProgress(false);
-    if (settings.vibrate && navigator.vibrate) navigator.vibrate([40, 80, 40, 80, 60]);
+    buzz([80, 100, 80, 100, 140]);
   }
 
 
@@ -683,7 +691,8 @@
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   $("#showSv").addEventListener("change", (e) => { settings.showSv = e.target.checked; saveSettings(); applySettings(); });
   $("#showSrc").addEventListener("change", (e) => { settings.showSrc = e.target.checked; saveSettings(); applySettings(); });
-  $("#vibrate").addEventListener("change", (e) => { settings.vibrate = e.target.checked; saveSettings(); });
+  $("#vibrate").addEventListener("change", (e) => { settings.vibrate = e.target.checked; saveSettings(); if (e.target.checked) buzz(60); });
+  if (!canVibrate) { const r = $("#vibrate").closest(".row"); if (r) r.hidden = true; }
   $("#timeS").addEventListener("change", (e) => { settings.timeS = e.target.value || "07:00"; saveSettings(); });
   $("#timeM").addEventListener("change", (e) => { settings.timeM = e.target.value || "17:00"; saveSettings(); });
   document.querySelectorAll("#sizeSeg button").forEach((b) => b.addEventListener("click", () => { settings.size = b.dataset.size; saveSettings(); applySettings(); }));
