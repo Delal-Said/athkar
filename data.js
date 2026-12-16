@@ -27,9 +27,9 @@ window.ADHKAR = [
     title: "Surat al-Falaq",
     count: 3,
     ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾" },
-    sv: { a: "I Allahs namn, den Nåderike, den Barmhärtige.\nSäg: Jag söker skydd hos gryningens Herre, mot det onda i det Han har skapat, mot det onda i mörkret när det faller, mot det onda hos dem som blåser på knutar (trolldom), och mot det onda hos den som är avundsjuk när han avundas. (Koranen 113)" },
+    sv: { a: "I Allahs namn, den Nåderike, den Barmhärtige.\nSäg: ”Jag söker skydd hos morgonljusets Herre, mot det onda i det han har skapat, och mot det onda i nattens mörker när det tätnar, och mot det onda hos de som blåser på knutar [för att binda en besvärjelse], och mot den avundsjukes ondska, när avunden griper honom.” (Koranen 113)" },
     fadl: "Tillsammans med al-Ikhlas och an-Nas: läs dem tre gånger morgon och kväll – de räcker för dig mot allt.",
-    source: "Abu Dawud 5082, at-Tirmidhi 3575."
+    source: "Abu Dawud 5082, at-Tirmidhi 3575. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
   {
     id: "nas",

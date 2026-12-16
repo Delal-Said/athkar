@@ -1,5 +1,5 @@
 // Gör appen tillgänglig utan internet. Höj versionen när filerna ändras.
-const CACHE = "adhkar-v53";
+const CACHE = "adhkar-v54";
 const FILES = [
   "./", "index.html", "app.js", "data.js", "finish.js", "audio/audio.js", "manifest.webmanifest",
   "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-arabic-700-normal.woff2", "fonts/cormorant-garamond-latin-500-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2", "fonts/cormorant-garamond-latin-700-normal.woff2", "fonts/cormorant-garamond-latin-500-italic.woff2",
