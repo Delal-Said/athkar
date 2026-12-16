@@ -14,8 +14,13 @@
   const audioNote = (id) => (NOTES[session] && NOTES[session][id]) || (NOTES.all && NOTES.all[id]) || "";
 
   // ---------- Inställningar ----------
-  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: true, showSv: true, size: "m", vibrate: true, timeS: "07:00", timeM: "17:00" }, store.get("settings", {}));
+  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, size: "m", vibrate: true, timeS: "07:00", timeM: "17:00" }, store.get("settings", {}));
   const saveSettings = () => store.set("settings", settings);
+  if (!settings.v4) { // källan är dold från början; man kan slå på den i inställningarna
+    settings.showSrc = false;
+    settings.v4 = true;
+    saveSettings();
+  }
   if (!settings.v3) { // fokusläge är standard överallt; listan väljs i inställningarna
     settings.mode = "focus";
     settings.v2 = settings.v3 = true;
