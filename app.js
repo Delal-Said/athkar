@@ -74,6 +74,8 @@
   // Räkningen nollställs automatiskt varje ny dag och för varje pass.
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
   const progKey = () => "progress:" + today() + ":" + session;
+  // Var man senast var i fokusläget, per dag och pass
+  const posKey = () => "pos:" + today() + ":" + session;
   let progress = {};
 
   const items = () => window.ADHKAR.filter((x) => !x.only || x.only === session);
@@ -89,7 +91,8 @@
     if (settings.mode === "focus") {
       const all = items();
       const firstOpen = all.findIndex((y) => (progress[y.id] || 0) < y.count);
-      focusIdx = firstOpen === -1 ? all.length - 1 : firstOpen;
+      const lastPos = all.findIndex((y) => y.id === store.get(posKey(), null));
+      focusIdx = firstOpen === -1 ? all.length - 1 : (lastPos >= 0 ? lastPos : firstOpen);
       if (firstAppRun) { firstAppRun = false; focusIdx = 0; renderFocus(); }
       else if (firstOpen === -1) showFinishFocus(); else renderFocus();
     } else {
@@ -112,6 +115,7 @@
     const all = items();
     focusIdx = Math.max(0, Math.min(all.length - 1, focusIdx));
     const x = all[focusIdx];
+    if (!tourEl) store.set(posKey(), x.id);
     const done = (progress[x.id] || 0) >= x.count;
     list.innerHTML = "";
     const el = document.createElement("article");
@@ -474,7 +478,7 @@
     { sel: null, demo: "themes", t: "Välj ditt tema", d: "Appen har fyra teman. Morgonen är alltid ljus och beige, och temat bestämmer färgen på kvällen. Du väljer tema under <b>inställningar</b>." },
     { sel: null, t: "Nu är du redo", d: "Må Allah underlätta för dig och acceptera din dhikr. 🤍" }
   ];
-  let tourEl = null, tourStep = 0, tourWasFinish = false, tourPrevIdx = 0;
+  var tourEl = null, tourStep = 0, tourWasFinish = false, tourPrevIdx = 0;
   function startTour() {
     if (settings.mode !== "focus") { settings.mode = "focus"; saveSettings(); applySettings(); render(); }
     if (dlg.open) dlg.close();
