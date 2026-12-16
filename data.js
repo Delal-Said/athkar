@@ -9,7 +9,7 @@ window.ADHKAR = [
     title: "Ayat al-Kursi",
     count: 1,
     ar: { a: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾" },
-    sv: { a: "Jag söker skydd hos Allah mot den förbannade Satan.\nAllah – det finns ingen gud utom Han, den Levande, den som håller allt uppe. Han blir aldrig trött och sover aldrig. Allt i himlarna och på jorden tillhör Honom. Ingen kan be för någon hos Honom utan Hans tillåtelse. Han vet allt som har hänt och allt som ska hända, och människor vet bara det lilla Han låter dem veta. Hans Kursi är större än himlarna och jorden, och det är inte tungt för Honom att ta hand om dem. Han är den Högste, den Väldige. (Koranen 2:255)" },
+    sv: { a: "Jag söker skydd hos Allah mot den förbannade Satan.\nAllah – det finns ingen gud värd dyrkan förutom Han, den Levande, den som håller allt uppe. Han blir aldrig trött och sover aldrig. Allt i himlarna och på jorden tillhör Honom. Ingen kan be för någon hos Honom utan Hans tillåtelse. Han vet allt som har hänt och allt som ska hända, och människor vet bara det lilla Han låter dem veta. Hans Kursi är större än himlarna och jorden, och det är inte tungt för Honom att ta hand om dem. Han är den Högste, den Väldige. (Koranen 2:255)" },
     fadl: "Den som läser Ayat al-Kursi på morgonen är skyddad mot jinner tills det blir kväll. Den som läser den på kvällen är skyddad tills det blir morgon.",
     source: "al-Hakim (1/562), an-Nasa'i i 'Amal al-Yawm wal-Layla. Bedömd som autentisk av al-Albani (Sahih at-Targhib 662)."
   },
@@ -49,8 +49,8 @@ window.ADHKAR = [
       m: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ"
     },
     sv: {
-      s: "Vi har nått morgonen, och hela kungadömet tillhör Allah. All lovprisning tillhör Allah. Det finns ingen gud utom Allah, den Ende, utan någon partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt. Min Herre, jag ber Dig om det goda i denna dag och det goda som kommer efter den, och jag söker skydd hos Dig mot det onda i denna dag och det onda som kommer efter den. Min Herre, skydda mig mot lättja och mot ålderdomens svårigheter. Min Herre, skydda mig mot straffet i Elden och straffet i graven.",
-      m: "Vi har nått kvällen, och hela kungadömet tillhör Allah. All lovprisning tillhör Allah. Det finns ingen gud utom Allah, den Ende, utan någon partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt. Min Herre, jag ber Dig om det goda i denna natt och det goda som kommer efter den, och jag söker skydd hos Dig mot det onda i denna natt och det onda som kommer efter den. Min Herre, skydda mig mot lättja och mot ålderdomens svårigheter. Min Herre, skydda mig mot straffet i Elden och straffet i graven."
+      s: "Vi har nått morgonen, och hela kungadömet tillhör Allah. All lovprisning tillhör Allah. Det finns ingen gud värd dyrkan förutom Allah, den Ende, utan någon partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt. Min Herre, jag ber Dig om det goda i denna dag och det goda som kommer efter den, och jag söker skydd hos Dig mot det onda i denna dag och det onda som kommer efter den. Min Herre, skydda mig mot lättja och mot ålderdomens svårigheter. Min Herre, skydda mig mot straffet i Elden och straffet i graven.",
+      m: "Vi har nått kvällen, och hela kungadömet tillhör Allah. All lovprisning tillhör Allah. Det finns ingen gud värd dyrkan förutom Allah, den Ende, utan någon partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt. Min Herre, jag ber Dig om det goda i denna natt och det goda som kommer efter den, och jag söker skydd hos Dig mot det onda i denna natt och det onda som kommer efter den. Min Herre, skydda mig mot lättja och mot ålderdomens svårigheter. Min Herre, skydda mig mot straffet i Elden och straffet i graven."
     },
     fadl: "Profeten ﷺ sa själv dessa ord varje morgon och kväll. Du ber om dagens (eller nattens) godhet och om skydd mot lättja, ålderdomens svårigheter, Elden och gravens straff – allt i en enda du'a.",
     source: "Muslim 2723."
@@ -75,7 +75,7 @@ window.ADHKAR = [
     title: "Den bästa förlåtelsebönen",
     count: 1,
     ar: { a: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ" },
-    sv: { a: "O Allah, Du är min Herre. Det finns ingen gud utom Du. Du skapade mig och jag är Din tjänare. Jag håller fast vid Ditt förbund och Ditt löfte så gott jag kan. Jag söker skydd hos Dig mot det onda jag har gjort. Jag erkänner allt gott Du har gett mig, och jag erkänner mina synder – så förlåt mig, för ingen förlåter synder utom Du." },
+    sv: { a: "O Allah, Du är min Herre. Det finns ingen gud värd dyrkan förutom Du. Du skapade mig och jag är Din tjänare. Jag håller fast vid Ditt förbund och Ditt löfte så gott jag kan. Jag söker skydd hos Dig mot det onda jag har gjort. Jag erkänner allt gott Du har gett mig, och jag erkänner mina synder – så förlåt mig, för ingen förlåter synder utom Du." },
     fadl: "Profeten ﷺ kallade den här du'an den bästa formen av att be om förlåtelse. Den som säger den på dagen med full övertygelse och dör samma dag innan kvällen hör till Paradisets folk. Den som säger den på natten och dör innan morgonen hör till Paradisets folk.",
     source: "al-Bukhari 6306."
   },
@@ -114,7 +114,7 @@ window.ADHKAR = [
     title: "Hälsa i kropp, hörsel och syn",
     count: 3,
     ar: { a: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ" },
-    sv: { a: "O Allah, ge mig hälsa i min kropp. O Allah, ge mig hälsa i min hörsel. O Allah, ge mig hälsa i min syn. Det finns ingen gud utom Du. O Allah, jag söker skydd hos Dig mot otro och fattigdom, och jag söker skydd hos Dig mot gravens straff. Det finns ingen gud utom Du." },
+    sv: { a: "O Allah, ge mig hälsa i min kropp. O Allah, ge mig hälsa i min hörsel. O Allah, ge mig hälsa i min syn. Det finns ingen gud värd dyrkan förutom Du. O Allah, jag söker skydd hos Dig mot otro och fattigdom, och jag söker skydd hos Dig mot gravens straff. Det finns ingen gud värd dyrkan förutom Du." },
     fadl: "Profeten ﷺ sa denna du'a tre gånger varje morgon och kväll. Du ber om hälsa för kroppen och skydd för både detta liv och nästa.",
     source: "Abu Dawud 5090, Ahmad."
   },
@@ -123,7 +123,7 @@ window.ADHKAR = [
     title: "Allah räcker för mig",
     count: 7,
     ar: { a: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ" },
-    sv: { a: "Allah räcker för mig. Det finns ingen gud utom Han. På Honom litar jag, och Han är Herre över den väldiga tronen." },
+    sv: { a: "Allah räcker för mig. Det finns ingen gud värd dyrkan förutom Han. På Honom litar jag, och Han är Herre över den väldiga tronen." },
     fadl: "Den som säger detta sju gånger på morgonen och på kvällen – Allah räcker för honom i allt som oroar honom, i detta liv och i nästa.",
     source: "Abu Dawud 5081."
   },
