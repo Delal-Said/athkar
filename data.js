@@ -36,9 +36,9 @@ window.ADHKAR = [
     title: "Surat an-Nas",
     count: 3,
     ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾" },
-    sv: { a: "I Allahs namn, den Nåderike, den Barmhärtige.\nSäg: Jag söker skydd hos människornas Herre, människornas Konung, människornas Gud, mot det onda hos den som viskar och sedan drar sig undan – han som viskar i människors hjärtan – bland både jinner och människor. (Koranen 114)" },
+    sv: { a: "I Allahs namn, den Nåderike, den Barmhärtige.\nSäg: ”Jag söker skydd hos människornas Herre, människornas Konung, människornas Gud; mot viskarens ondska – han som drar sig undan, och som ingjuter [onda] tankar i människors bröst, vare sig han hör till jinnerna eller människorna.” (Koranen 114)" },
     fadl: "Tillsammans med al-Ikhlas och al-Falaq: läs dem tre gånger morgon och kväll – de räcker för dig mot allt.",
-    source: "Abu Dawud 5082, at-Tirmidhi 3575."
+    source: "Abu Dawud 5082, at-Tirmidhi 3575. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
   {
     id: "mulk",
