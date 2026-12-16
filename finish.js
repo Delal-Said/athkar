@@ -4,7 +4,7 @@ window.FINISH = {
   s: {
     title: "Din morgon är omsluten av dhikr",
     ar: "حَفِظَكُمُ اللَّهُ فِي يَوْمِكُمْ، وَتَقَبَّلَ مِنْكُمْ ذِكْرَكُمْ، وَمَلَأَ قُلُوبَكُمْ نُورًا وَطُمَأْنِينَةً",
-    sv: "Må Allah skydda dig under hela din dag, ta emot din dhikr och fylla ditt hjärta med ljus och ro.",
+    sv: "Må Allah skydda dig under hela din dag, acceptera din dhikr och fylla ditt hjärta med ljus och ro.",
     lead: "Glada budskap för dig i dag, in sha Allah:",
     news: [
       { id: "kursi", t: "Du läste Ayat al-Kursi – den som läser den på morgonen skyddas mot jinner tills kvällen.", src: "al-Hakim, Sahih at-Targhib 662" },
