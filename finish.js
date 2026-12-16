@@ -18,7 +18,7 @@ window.FINISH = {
   m: {
     title: "Din kväll är omsluten av dhikr",
     ar: "حَفِظَكُمُ اللَّهُ فِي لَيْلَتِكُمْ، وَتَقَبَّلَ مِنْكُمْ ذِكْرَكُمْ، وَأَنَامَكُمْ فِي أَمْنٍ وَسَكِينَةٍ",
-    sv: "Må Allah skydda dig under hela din natt, ta emot din dhikr och låta dig vila i trygghet och frid.",
+    sv: "Må Allah skydda dig under hela din natt, acceptera din dhikr och låta dig vila i trygghet och frid.",
     lead: "Glada budskap för dig i kväll, in sha Allah:",
     news: [
       { id: "kursi", t: "Du läste Ayat al-Kursi – den som läser den på kvällen skyddas mot jinner tills morgonen.", src: "al-Hakim, Sahih at-Targhib 662" },
