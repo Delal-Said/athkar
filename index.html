@@ -424,7 +424,7 @@ body.hide-src .srcline{display:none}
 
 /* tydliga temarutor: vit ruta, hel färgcirkel med guldkant */
 .themes button{background:#fffdf8;border-color:#e4d9c4;color:#2a2318}
-.themes .sw{background:var(--c);box-shadow:0 0 0 2px #fffdf8,0 0 0 3.5px #c9a352;width:40px;height:40px}
+.themes .sw{width:42px;height:42px;box-shadow:0 0 0 1px rgba(60,45,20,.18)}
 .themes button[aria-pressed=true]{background:#fff;border-color:#b08a3e;box-shadow:0 0 0 2px color-mix(in srgb,#b08a3e 40%,transparent)}
 body.evening .themes button{background:#fffdf8;color:#2a2318}
 @media (min-width:600px){:root{--ar-size:2rem}}
@@ -496,10 +496,10 @@ body.evening .themes button{background:#fffdf8;color:#2a2318}
 
     <h3>Tema</h3>
     <div class="themes" id="themeSeg">
-      <button data-theme="classic" aria-pressed="true"><span class="sw" style="--c:#24345e"></span>Klassisk</button>
-      <button data-theme="emerald" aria-pressed="false"><span class="sw" style="--c:#1d6049"></span>Smaragd</button>
-      <button data-theme="bordeaux" aria-pressed="false"><span class="sw" style="--c:#7a2436"></span>Bordeaux</button>
-      <button data-theme="grafit" aria-pressed="false"><span class="sw" style="--c:#45484f"></span>Grafit</button>
+      <button data-theme="classic" aria-pressed="true"><span class="sw" style="--c:#24345e;background:linear-gradient(135deg,#e6dac4 50%,#24345e 50%)"></span>Klassisk</button>
+      <button data-theme="emerald" aria-pressed="false"><span class="sw" style="--c:#1d6049;background:linear-gradient(135deg,#e6dac4 50%,#1d6049 50%)"></span>Smaragd</button>
+      <button data-theme="bordeaux" aria-pressed="false"><span class="sw" style="--c:#7a2436;background:linear-gradient(135deg,#e6dac4 50%,#7a2436 50%)"></span>Bordeaux</button>
+      <button data-theme="grafit" aria-pressed="false"><span class="sw" style="--c:#45484f;background:linear-gradient(135deg,#e6dac4 50%,#45484f 50%)"></span>Grafit</button>
     </div>
     <p class="note">Morgonen är ljus och beige i alla teman. Temat bestämmer färgen på kvällen.</p>
 
