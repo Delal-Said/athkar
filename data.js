@@ -18,9 +18,9 @@ window.ADHKAR = [
     title: "Surat al-Ikhlas",
     count: 3,
     ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾" },
-    sv: { a: "I Allahs namn, den Nåderike, den Barmhärtige.\nSäg: Han är Allah, den Ende. Allah, den som alla behöver men som själv inte behöver någon. Han har inga barn och är inte född. Och ingen är som Honom. (Koranen 112)" },
+    sv: { a: "I Allahs namn, den Nåderike, den Barmhärtige.\nSäg: ”Han är Gud, den Ende. Gud är den Suveräne [som alla varelser behöver]. Han har varken fött eller blivit född, och ingen är hans like.” (Koranen 112)" },
     fadl: "Profeten ﷺ sa: Läs al-Ikhlas, al-Falaq och an-Nas tre gånger på morgonen och kvällen – de räcker för dig mot allt.",
-    source: "Abu Dawud 5082, at-Tirmidhi 3575."
+    source: "Abu Dawud 5082, at-Tirmidhi 3575. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
   {
     id: "falaq",
