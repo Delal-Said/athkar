@@ -713,13 +713,8 @@
   $("#showSv").addEventListener("change", (e) => { settings.showSv = e.target.checked; saveSettings(); applySettings(); });
   $("#showSrc").addEventListener("change", (e) => { settings.showSrc = e.target.checked; saveSettings(); applySettings(); });
   $("#vibrate").addEventListener("change", (e) => { settings.vibrate = e.target.checked; saveSettings(); if (e.target.checked) buzz(60); });
-  if (!canVibrate) { const r = $("#vibrate").closest(".row"); if (r) r.hidden = true; $("#vibTestRow").hidden = true; }
-  $("#vibTest").addEventListener("click", () => {
-    let ok = false;
-    try { ok = navigator.vibrate([200, 100, 200]); } catch (e) { ok = false; }
-    if (!ok) toast("Webbläsaren blockerade vibrationen. Öppna appen direkt i Chrome eller från hemskärmen, inte inne i en annan app.", 7000);
-    else toast("Telefonen fick vibrationen. Kände du inget? Kolla att telefonen inte står på Stör ej eller strömsparläge, och att vibration/tryckfeedback är på i telefonens inställningar.", 9000);
-  });
+  if (!canVibrate) { const r = $("#vibrate").closest(".row"); if (r) r.hidden = true; }
+
   $("#timeS").addEventListener("change", (e) => { settings.timeS = e.target.value || "07:00"; saveSettings(); });
   $("#timeM").addEventListener("change", (e) => { settings.timeM = e.target.value || "17:00"; saveSettings(); });
   document.querySelectorAll("#sizeSeg button").forEach((b) => b.addEventListener("click", () => { settings.size = b.dataset.size; saveSettings(); applySettings(); }));
