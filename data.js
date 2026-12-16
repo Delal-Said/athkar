@@ -57,25 +57,25 @@ window.ADHKAR = [
   },
   {
     id: "bika",
-    title: "Med Dig lever vi",
+    title: "Allt sker genom Dig",
     count: 1,
     ar: {
       s: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
       m: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ"
     },
     sv: {
-      s: "O Allah, tack vare Dig har vi nått morgonen och tack vare Dig når vi kvällen. Tack vare Dig lever vi och tack vare Dig dör vi, och till Dig ska vi uppväckas.",
-      m: "O Allah, tack vare Dig har vi nått kvällen och tack vare Dig når vi morgonen. Tack vare Dig lever vi och tack vare Dig dör vi, och till Dig är vår återkomst."
+      s: "O Allah, genom Dig når vi morgonen och genom Dig når vi kvällen. Genom Dig lever vi och genom Dig dör vi, och till Dig ska vi uppväckas.",
+      m: "O Allah, genom Dig når vi kvällen och genom Dig når vi morgonen. Genom Dig lever vi och genom Dig dör vi, och till Dig är vår återkomst."
     },
     fadl: "Profeten ﷺ lärde sina följeslagare att börja och avsluta dagen med dessa ord. De påminner dig om att varje morgon och kväll är en gåva från Allah.",
     source: "at-Tirmidhi 3391, Abu Dawud 5068."
   },
   {
     id: "istighfar",
-    title: "Sayyid al-Istighfar – den bästa förlåtelsebönen",
+    title: "Den bästa förlåtelsebönen",
     count: 1,
     ar: { a: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ" },
-    sv: { a: "O Allah, Du är min Herre. Det finns ingen gud utom Du. Du skapade mig och jag är Din tjänare. Jag håller mitt löfte till Dig så gott jag kan. Jag söker skydd hos Dig mot det onda jag har gjort. Jag erkänner allt gott Du har gett mig, och jag erkänner mina synder – så förlåt mig, för ingen förlåter synder utom Du." },
+    sv: { a: "O Allah, Du är min Herre. Det finns ingen gud utom Du. Du skapade mig och jag är Din tjänare. Jag håller fast vid Ditt förbund och Ditt löfte så gott jag kan. Jag söker skydd hos Dig mot det onda jag har gjort. Jag erkänner allt gott Du har gett mig, och jag erkänner mina synder – så förlåt mig, för ingen förlåter synder utom Du." },
     fadl: "Profeten ﷺ kallade den här du'an den bästa formen av att be om förlåtelse. Den som säger den på dagen med full övertygelse och dör samma dag innan kvällen hör till Paradisets folk. Den som säger den på natten och dör innan morgonen hör till Paradisets folk.",
     source: "al-Bukhari 6306."
   },
@@ -111,7 +111,7 @@ window.ADHKAR = [
   },
   {
     id: "afini",
-    title: "Ge mig hälsa",
+    title: "Hälsa i kropp, hörsel och syn",
     count: 3,
     ar: { a: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ" },
     sv: { a: "O Allah, ge mig hälsa i min kropp. O Allah, ge mig hälsa i min hörsel. O Allah, ge mig hälsa i min syn. Det finns ingen gud utom Du. O Allah, jag söker skydd hos Dig mot otro och fattigdom, och jag söker skydd hos Dig mot gravens straff. Det finns ingen gud utom Du." },
@@ -129,7 +129,7 @@ window.ADHKAR = [
   },
   {
     id: "afw",
-    title: "Förlåtelse och trygghet",
+    title: "Förlåtelse och skydd från alla håll",
     count: 1,
     ar: { a: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي" },
     sv: { a: "O Allah, jag ber Dig om förlåtelse och trygghet i detta liv och i nästa. O Allah, jag ber Dig om förlåtelse och trygghet i min religion, mitt liv, min familj och mina ägodelar. O Allah, dölj mina brister och lugna min rädsla. O Allah, skydda mig framifrån, bakifrån, från höger, från vänster och ovanifrån, och jag söker skydd i Din storhet mot att drabbas oväntat underifrån." },
@@ -165,7 +165,7 @@ window.ADHKAR = [
   },
   {
     id: "hayy",
-    title: "O Du Levande",
+    title: "Lämna mig inte åt mig själv",
     count: 1,
     ar: { a: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ" },
     sv: { a: "O Du Levande, Du som håller allt uppe – genom Din barmhärtighet ber jag om hjälp. Gör alla mina angelägenheter bra, och lämna mig inte åt mig själv ens ett ögonblick." },
@@ -174,7 +174,7 @@ window.ADHKAR = [
   },
   {
     id: "khayr",
-    title: "Dagens godhet",
+    title: "Be om det goda",
     count: 1,
     ar: {
       s: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
@@ -189,22 +189,22 @@ window.ADHKAR = [
   },
   {
     id: "fitra",
-    title: "På islams natur",
+    title: "Islams rena natur",
     count: 1,
     ar: {
       s: "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
       m: "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ"
     },
     sv: {
-      s: "Vi har nått morgonen på islams natur, på den uppriktiga trosbekännelsen, på vår profet Muhammads ﷺ religion och på vår fader Ibrahims väg. Han var uppriktig och muslim, och han satte aldrig någon vid Allahs sida.",
-      m: "Vi har nått kvällen på islams natur, på den uppriktiga trosbekännelsen, på vår profet Muhammads ﷺ religion och på vår fader Ibrahims väg. Han var uppriktig och muslim, och han satte aldrig någon vid Allahs sida."
+      s: "Vi har nått morgonen med islams rena natur, med den uppriktiga trosbekännelsen, på vår profet Muhammads ﷺ religion och på vår fader Ibrahims väg. Han var uppriktig och muslim, och han satte aldrig någon vid Allahs sida.",
+      m: "Vi har nått kvällen med islams rena natur, med den uppriktiga trosbekännelsen, på vår profet Muhammads ﷺ religion och på vår fader Ibrahims väg. Han var uppriktig och muslim, och han satte aldrig någon vid Allahs sida."
     },
     fadl: "Profeten ﷺ förnyade sin tro med dessa ord varje morgon och kväll. Det är ett sätt att börja och avsluta dagen med att bekräfta vem du är.",
     source: "Ahmad 15360."
   },
   {
     id: "subhan100",
-    title: "SubhanAllahi wa bihamdihi",
+    title: "Ära och lovprisning till Allah",
     count: 100,
     ar: { a: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ" },
     sv: { a: "Ära vare Allah, och all lovprisning tillhör Honom." },
@@ -213,7 +213,7 @@ window.ADHKAR = [
   },
   {
     id: "tahlil",
-    title: "La ilaha illa Allah",
+    title: "Det finns ingen gud värd dyrkan förutom Allah",
     count: 10,
     ar: { a: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ" },
     sv: { a: "Det finns ingen gud utom Allah, den Ende, utan partner. Kungadömet och lovprisningen är Hans, och Han kan göra allt." },
@@ -232,7 +232,7 @@ window.ADHKAR = [
   },
   {
     id: "ilm",
-    title: "Nyttig kunskap",
+    title: "Kunskap, försörjning och goda gärningar",
     count: 1,
     only: "s",
     ar: { a: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا" },
@@ -242,7 +242,7 @@ window.ADHKAR = [
   },
   {
     id: "kalimat",
-    title: "Allahs fullkomliga ord",
+    title: "Skydd i Allahs fullkomliga ord",
     count: 3,
     only: "m",
     ar: { a: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ" },
@@ -252,7 +252,7 @@ window.ADHKAR = [
   },
   {
     id: "tawba",
-    title: "Be om förlåtelse",
+    title: "Förlåtelse och ånger",
     count: 100,
     ar: { a: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ" },
     sv: { a: "Jag ber Allah om förlåtelse och vänder mig till Honom i ånger." },
