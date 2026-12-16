@@ -55,6 +55,17 @@
     try { navigator.vibrate(pattern); } catch (e) {}
   }
 
+  // ---------- Första gången som installerad app ----------
+  // Hemskärmsappen delar sparad data med sidan i Chrome. Första gången den öppnas som app
+  // börjar vi alltid från början (första du'an) och visar genomgången.
+  const isApp = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  let firstAppRun = false;
+  if (isApp && !store.get("appSeen", false)) {
+    firstAppRun = true;
+    store.set("appSeen", true);
+    store.set("tourDone", false);
+  }
+
   // ---------- Morgon eller kväll ----------
   // Morgon från kl. 03 till 14:59, annars kväll.
   const h = new Date().getHours();
@@ -79,7 +90,8 @@
       const all = items();
       const firstOpen = all.findIndex((y) => (progress[y.id] || 0) < y.count);
       focusIdx = firstOpen === -1 ? all.length - 1 : firstOpen;
-      if (firstOpen === -1) showFinishFocus(); else renderFocus();
+      if (firstAppRun) { firstAppRun = false; focusIdx = 0; renderFocus(); }
+      else if (firstOpen === -1) showFinishFocus(); else renderFocus();
     } else {
       items().forEach((x, i) => list.appendChild(card(x, i + 1)));
     }
@@ -376,7 +388,7 @@
       <ul class="fin-news"></ul>
       <div class="fin-verse"><p class="ar2" lang="ar"></p><p class="sv2"></p></div>
       <p class="fin-close"></p>
-      <div class="fin-btns"><button class="ghost" data-act="review">Visa adhkar igen</button><button class="ghost fin-close-btn" data-act="close">Avsluta</button></div>`;
+      <div class="fin-btns"><button class="ghost" data-act="review">Visa adhkar igen</button></div>`;
     box.querySelector(".fin-title").textContent = F.title;
     box.querySelector(".fin-ar").textContent = F.ar;
     box.querySelector(".fin-sv").textContent = F.sv;
@@ -386,7 +398,6 @@
     box.querySelector(".ar2").textContent = V.ar;
     box.querySelector(".sv2").textContent = V.sv;
     box.querySelector(".fin-close").textContent = F.close;
-    box.querySelector('[data-act=close]').addEventListener("click", closeApp);
     box.querySelector('[data-act=review]').addEventListener("click", () => {
       if (settings.mode === "focus") { focusIdx = 0; renderFocus("prev"); }
       else document.getElementById("list").scrollIntoView({ behavior: "smooth" });
@@ -568,21 +579,6 @@
   window.addEventListener("resize", () => { if (tourEl) showStep(tourStep); });
   $("#tourBtn").addEventListener("click", () => { dlg.close ? dlg.close() : dlg.removeAttribute("open"); setTimeout(startTour, 250); });
 
-
-  // Avsluta: försök stänga appen, annars en lugn slutbild
-  function closeApp() {
-    stopAll();
-    try { window.close(); } catch (e) {}
-    setTimeout(() => {
-      if (document.querySelector(".goodbye")) return;
-      const g = document.createElement("div");
-      g.className = "goodbye";
-      g.innerHTML = `<div class="gb-in">${STAR}<p class="gb-ar" lang="ar">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p><p class="gb-sv">Må Allah acceptera från oss och från dig.</p><p class="gb-note">Dina adhkar är sparade. Du kan nu stänga appen.</p><button class="ghost gb-back">Tillbaka till appen</button></div>`;
-      document.body.appendChild(g);
-      requestAnimationFrame(() => g.classList.add("show"));
-      g.querySelector(".gb-back").addEventListener("click", () => { g.classList.remove("show"); setTimeout(() => g.remove(), 500); });
-    }, 250);
-  }
 
   // ---------- Ljud ----------
   // 1) Riktig inspelning om den finns i audio/ (se audio/audio.js)
