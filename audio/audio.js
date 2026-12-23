@@ -12,7 +12,7 @@ window.AUDIO = {
   // baqara och mulk1–3: Saad al-Ghamdis recitation, vers för vers ur projektet
   // semarketir/quranjson (MIT-licens), ihopsatta per kort.
   hander: "hander.mp3", "n-kursi": "kursi.mp3", baqara: "baqara.mp3",
-  mulk1: "mulk1.mp3", mulk2: "mulk2.mp3", mulk3: "mulk3.mp3", mulk4: "mulk4.mp3",
+  mulk1: "mulk1.mp3", mulk2: "mulk2.mp3", mulk3: "mulk3.mp3", mulk4: "mulk4.mp3", mulk5: "mulk5.mp3",
   janbi: "janbi.mp3", khalaqta: "khalaqta.mp3", qini: "qini.mp3", amutu: "amutu.mp3",
   tasbih: "tasbih.mp3", rabba: "rabba.mp3", atamana: "atamana.mp3", "n-alim": "alim.mp3", aslamtu: "aslamtu.mp3",
 
