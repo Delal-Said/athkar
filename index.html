@@ -454,6 +454,36 @@ body.evening .trbtn{color:var(--gold-hi)}
 .trsheet .tt{white-space:pre-line;font-size:var(--sv-size);line-height:1.65}
 .tclose{float:right;margin:-8px -8px 0 0}
 .markdone.nextpart{white-space:nowrap;gap:2px}.markdone.nextpart svg{width:15px;height:15px;flex:none}
+
+/* Långa Koran-texter: scrollbart kort, vers för vers, högerställt */
+.ftext.scroll.locked{-webkit-mask-image:none;mask-image:none}
+.ftext.scroll.locked .shint{opacity:0}
+.ftext.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;cursor:default;
+  -webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 26px),transparent)}
+.ftext.scroll .fit{margin:0;padding:4px 0 40px}
+.vhead{text-align:center;padding:6px 16px 4px}
+.vhead .ar,.vv .ar{font-size:calc(var(--ar-size) * 1.02)!important;line-height:1.95!important;margin:0;text-align:right!important;text-align-last:right;direction:rtl}
+.vhead .ar{text-align:center!important;text-align-last:center}
+.ftext.scroll .fit{text-align:right}
+.vv{padding:6px 18px 8px}
+
+.vv .sv::before,.vhead .sv::before{display:none!important}
+.vv .sv{padding-top:2px!important}
+.vv .sv,.vhead .sv{font-size:var(--sv-size)!important;padding:4px 22px 0!important;color:var(--sv-ink)}
+.vv .sv b{color:var(--gold);font-weight:600;margin-right:4px}
+.vref{text-align:center!important;font-size:.85rem;color:var(--muted);padding-top:10px}
+.shint{position:sticky;display:block;width:max-content;margin:-34px auto 0;bottom:6px;font-family:"Cormorant",serif;font-style:italic;font-size:.95rem;color:var(--gold-lo);background:var(--card);border:1px solid var(--frame);border-radius:999px;padding:2px 12px;pointer-events:none;transition:opacity .3s}
+body.evening .shint{color:var(--gold-hi)}
+
+/* Panelen längst ner glider undan när man scrollar nedåt */
+.fcard.scrollcard{position:relative}
+.fcard.scrollcard .ftext{-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}
+.fcard.scrollcard .ftext.scroll .fit{padding-bottom:calc(var(--dock,150px) + 10px)}
+.fcard.scrollcard .fdock{position:absolute;left:0;right:0;bottom:0;padding-top:22px;border-radius:0 0 inherit inherit;
+  background:linear-gradient(to bottom,transparent,var(--card) 22px);transition:transform .35s cubic-bezier(.22,.61,.36,1),opacity .3s ease}
+.fcard.scrollcard.scrolling .fdock{transform:translateY(55%);opacity:0;pointer-events:none}
+.fcard.scrollcard .shint{bottom:calc(var(--dock,150px) + 4px)}
+.fcard.scrollcard.scrolling .shint{opacity:0}
 @media (min-width:600px){:root{--ar-size:2rem}}
 @supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -172,6 +172,52 @@
     setText(el.querySelector(".ft"), x.fadl);
     el.querySelector(".src").textContent = "Källa: " + x.source;
     el.querySelector(".srcline").textContent = "Källa: " + x.source;
+    if (x.scroll) {
+      const ft = el.querySelector(".ftext"), fit = el.querySelector(".fit");
+      ft.classList.add("scroll"); ft.removeAttribute("role"); ft.setAttribute("aria-label", "Texten, scrolla för att läsa");
+      const AR = (n) => String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+      let html = "";
+      if (x.scroll.head) html += '<div class="vhead"><p class="ar" lang="ar"></p><p class="sv"></p></div>';
+      x.scroll.verses.forEach(() => { html += '<div class="vv"><p class="ar" lang="ar"></p></div>'; });
+      html += '<p class="vref"></p>';
+      fit.innerHTML = html;
+      if (x.scroll.head) { fit.querySelector(".vhead .ar").textContent = x.scroll.head[0]; fit.querySelector(".vhead .sv").remove(); }
+      fit.querySelectorAll(".vv").forEach((v, i) => {
+        const [ar, n] = x.scroll.verses[i];
+        v.querySelector(".ar").textContent = ar + "\u00a0۝" + AR(n);
+      });
+      fit.querySelector(".vref").textContent = "(" + x.scroll.ref + ")";
+      // Översättningen ligger separat, bakom knappen – vers för vers med nummer
+      const trs = el.querySelector(".trsheet"), tb = document.createElement("button");
+      tb.className = "trbtn"; tb.textContent = "Visa översättning"; fit.appendChild(tb);
+      const lines = [];
+      if (x.scroll.head && x.scroll.head[1]) lines.push(x.scroll.head[1]);
+      x.scroll.verses.forEach(([, n, sv]) => lines.push(x.scroll.verses.length > 1 ? n + ". " + sv : sv));
+      lines.push("(" + x.scroll.ref + ")");
+      el.querySelector(".tt").textContent = lines.join("\n");
+      tb.addEventListener("click", (e) => { e.stopPropagation(); el.querySelector(".sheet").hidden = true; el._pin(true); trs.hidden = false; });
+      el.querySelector(".tclose").addEventListener("click", (e) => { e.stopPropagation(); trs.hidden = true; el._pin(false); });
+      // Panelen längst ner glider undan medan man scrollar och kommer tillbaka när man stannar
+      el.classList.add("scrollcard");
+      requestAnimationFrame(() => {
+        const dock = document.createElement("div"); dock.className = "fdock";
+        dock.append(el.querySelector(".frow"), el.querySelector(".fcount")); el.appendChild(dock);
+        el.style.setProperty("--dock", dock.offsetHeight + "px");
+      });
+      // Göms när man scrollar nedåt, syns direkt när man scrollar uppåt, när man når slutet
+      // och när man har stått still en sekund.
+      let idle, lastTop = 0;
+      ft.addEventListener("scroll", () => {
+        if (ft.classList.contains("locked")) return;
+        const top = ft.scrollTop, atEnd = top + ft.clientHeight >= ft.scrollHeight - 6;
+        clearTimeout(idle);
+        if (atEnd || top < lastTop - 2) el.classList.remove("scrolling");
+        else if (top > lastTop + 2) el.classList.add("scrolling");
+        lastTop = top;
+        idle = setTimeout(() => el.classList.remove("scrolling"), 1000);
+      }, { passive: true });
+      if (x.scroll.verses.length > 1 || x.id.includes("kursi")) { const hint = document.createElement("span"); hint.className = "shint"; hint.textContent = "Scrolla ↓"; ft.appendChild(hint); ft.addEventListener("scroll", () => { hint.style.opacity = ft.scrollTop > 20 ? 0 : 1; }); }
+    }
     const an = audioNote(x.id);
     if (an) { const p = el.querySelector(".anote"); p.textContent = "🔊 " + an; p.hidden = false; }
     const md = el.querySelector(".markdone");
@@ -183,7 +229,11 @@
     const sheet = el.querySelector(".sheet");
     const rw = el.querySelector(".reward");
     const trs = el.querySelector(".trsheet");
-    const toggleSheet = (open) => { sheet.hidden = !open; rw.setAttribute("aria-expanded", open); rw.classList.toggle("on", open); if (open) trs.hidden = true; };
+    // I scroll-kort ligger sidorna i den scrollande ytan: lås scrollen och lägg sidan där man är
+    const ftx = el.querySelector(".ftext");
+    const pin = (open) => { if (!ftx.classList.contains("scroll")) return; [sheet, trs].forEach((s) => { s.style.top = (ftx.scrollTop + 6) + "px"; s.style.bottom = (6 - ftx.scrollTop) + "px"; }); ftx.style.overflowY = open ? "hidden" : ""; ftx.classList.toggle("locked", open); };
+    const toggleSheet = (open) => { pin(open); sheet.hidden = !open; rw.setAttribute("aria-expanded", open); rw.classList.toggle("on", open); if (open) trs.hidden = true; };
+    el._pin = pin;
     // Långa Koran-texter: översättningen bakom en knapp, på en egen sida som Belöning
     if (x.svHidden) {
       el.querySelector(".fit .sv").hidden = true;
@@ -192,7 +242,7 @@
       tb.addEventListener("click", (e) => { e.stopPropagation(); toggleSheet(false); trs.hidden = false; });
       el.querySelector(".tclose").addEventListener("click", (e) => { e.stopPropagation(); trs.hidden = true; });
     }
-    el.querySelector(".ftext").addEventListener("click", (e) => { if (!sheet.hidden || !trs.hidden || e.target.closest(".sheet")) return; tap(el, x, true); });
+    el.querySelector(".ftext").addEventListener("click", (e) => { if (x.scroll || !sheet.hidden || !trs.hidden || e.target.closest(".sheet")) return; tap(el, x, true); });
     el.querySelector(".sclose").addEventListener("click", (e) => { e.stopPropagation(); toggleSheet(false); });
     rw.addEventListener("click", () => toggleSheet(sheet.hidden));
     el.querySelector(".counter").addEventListener("click", () => tap(el, x));
@@ -226,6 +276,7 @@
     document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
     const box = list.querySelector(".ftext"), fit = list.querySelector(".fit");
     if (!box || !fit) return;
+    if (box.classList.contains("scroll")) { fit.style.setProperty("--k", 1); return; }
     let lo = 0.4, hi = 1.25;
     for (let i = 0; i < 9; i++) {
       const mid = (lo + hi) / 2;
@@ -552,7 +603,10 @@
     // Genomgången behöver en du'a på skärmen (inte avslutningssidan)
     tourWasFinish = !!list.querySelector(".finish-card");
     tourPrevIdx = focusIdx;
-    if (tourWasFinish || !list.querySelector(".fcard .counter")) { focusIdx = tourWasFinish ? 0 : focusIdx; renderFocus(); }
+    // Visa en vanlig du'a (inte ett scrollkort) så att "tryck på texten för att räkna" stämmer
+    const plain = Math.max(0, items().findIndex((y) => !y.scroll));
+    const curItem = items()[focusIdx];
+    if (tourWasFinish || !list.querySelector(".fcard .counter") || (curItem && curItem.scroll)) { focusIdx = (tourWasFinish || (curItem && curItem.scroll)) ? plain : focusIdx; renderFocus(); }
     const sh = list.querySelector(".sheet"); if (sh) sh.hidden = true;
     tourEl = document.createElement("div");
     tourEl.className = "tour";
