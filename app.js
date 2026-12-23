@@ -318,14 +318,21 @@
     }
   }
 
+  // Räknaren pulserar en gång när du'an blir klar. instant = fyll direkt utan att glida upp.
+  function pulseCounter(el, instant) {
+    const cb = el.querySelector(".counter.soft");
+    if (!cb) return;
+    if (instant) cb.classList.add("instant");
+    cb.classList.remove("cpulse"); void cb.offsetWidth; cb.classList.add("cpulse");
+  }
+
   // Godkänn en dhikr utan att räkna alla tryck
   function markDone(el, x) {
     if ((progress[x.id] || 0) >= x.count) return; // redan klar
     progress[x.id] = x.count;
     buzz(70); // en enda vibration
     store.set(progKey(), progress);
-    const cb = el.querySelector(".counter.soft");
-    if (cb) { cb.classList.add("instant"); cb.classList.remove("cpulse"); void cb.offsetWidth; cb.classList.add("cpulse"); }
+    pulseCounter(el, true);
     setCounter(el, x);
     completed(el, x);
     updateProgress(true);
@@ -374,7 +381,9 @@
       if (md) { md.hidden = false; md.classList.remove("confirmed", "pulse"); }
     } else {
       progress[x.id] = c + 1;
-      buzz(progress[x.id] >= x.count ? [60, 80, 60] : 35);
+      const fin = progress[x.id] >= x.count;
+      buzz(fin ? 70 : 35); // en enda vibration, även när du'an blir klar
+      if (fin) pulseCounter(el, x.count === 1);
     }
     store.set(progKey(), progress);
     setCounter(el, x);
@@ -436,7 +445,7 @@
     list.appendChild(el);
     fillFinish(el);
     updateProgress(false);
-    buzz([80, 100, 80, 100, 140]);
+    buzz(120); // en lite längre vibration när allt är klart
   }
 
 
