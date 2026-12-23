@@ -6,7 +6,6 @@ En enkel webbapp för mobilen med **Adhkar al-Sabah** (morgon) och **Adhkar al-M
 - Ljudknapp vid varje dhikr
 - Räknare (1, 3, 4, 7, 10, 100 gånger) som nollställs automatiskt varje dag
 - Knappen **Belöning** visar vad Profeten ﷺ sa om varje dhikr, med källa
-- Påminnelser via telefonens kalender (.ics-fil, dagliga notiser)
 - Fungerar utan internet när den har lagts till på hemskärmen
 - Ljust tema på morgonen, mörkt på kvällen
 
@@ -15,7 +14,7 @@ En enkel webbapp för mobilen med **Adhkar al-Sabah** (morgon) och **Adhkar al-M
 | Fil | Innehåll |
 |---|---|
 | `index.html` | Sidan och utseendet |
-| `app.js` | Räknare, ljud, påminnelser, inställningar |
+| `app.js` | Räknare, ljud, inställningar |
 | `data.js` | Alla adhkar: arabiska, svenska, antal, belöning, källa |
 | `audio/` | Ljudfiler (se `audio/audio.js`) |
 | `sw.js` | Gör appen tillgänglig offline |

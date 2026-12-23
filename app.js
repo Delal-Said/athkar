@@ -14,7 +14,7 @@
   const audioNote = (id) => (NOTES[session] && NOTES[session][id]) || (NOTES.all && NOTES.all[id]) || "";
 
   // ---------- Inställningar ----------
-  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, nightTab: false, size: "m", vibrate: true, timeS: "07:00", timeM: "17:00" }, store.get("settings", {}));
+  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, nightTab: false, size: "m", vibrate: true }, store.get("settings", {}));
   const saveSettings = () => store.set("settings", settings);
   if (!settings.v4) { // källan är dold från början; man kan slå på den i inställningarna
     settings.showSrc = false;
@@ -47,8 +47,6 @@
     $(".tabs").classList.toggle("three", !!settings.nightTab);
     if (settings.nightTab) cacheNight();
     $("#vibrate").checked = settings.vibrate;
-    $("#timeS").value = settings.timeS;
-    $("#timeM").value = settings.timeM;
     document.querySelectorAll("#sizeSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === settings.size));
     document.querySelectorAll("#themeSeg button").forEach((b) => b.addEventListener("click", () => { settings.theme = b.dataset.theme; saveSettings(); applySettings(); layoutFocus(); }));
   document.querySelectorAll("#modeSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === settings.mode));
@@ -590,7 +588,7 @@
     { sel: ".reward", t: "Belöning och kunskap", d: "Tryck på <b>Belöning</b> för att läsa vad Profeten ﷺ sa om du'an och vilken belöning den ger, med källa." },
     { sel: ".fcount", t: "Byt du'a", d: "Använd <b>pilarna</b> eller <b>svep åt sidan</b> för att gå fram och tillbaka mellan ad'iyah." },
     { sel: "#indexBtn", t: "Alla adhkar", d: "Här ser du alla ad'iyah i en lista. Tryck på en för att gå direkt till den." },
-    { sel: "#settingsBtn", t: "Inställningar", d: "Just nu är appen i <b>fokusläge</b>: en du'a i taget på hela skärmen. Under inställningar kan du byta till <b>lista</b>. Då ligger alla ad'iyah under varandra och du <b>scrollar</b> neråt som vanligt. Här ändrar du också <b>textstorlek</b> och lägger in <b>påminnelser</b> morgon och kväll." },
+    { sel: "#settingsBtn", t: "Inställningar", d: "Just nu är appen i <b>fokusläge</b>: en du'a i taget på hela skärmen. Under inställningar kan du byta till <b>lista</b>. Då ligger alla ad'iyah under varandra och du <b>scrollar</b> neråt som vanligt. Här ändrar du också <b>textstorlek</b>, tema och om översättningen ska visas." },
     { sel: "#settingsBtn", night: true, t: "Nattfliken", d: "Vill du läsa adhkar innan du somnar kan du slå på en <b>nattflik</b> under <b>Inställningar → Visa nattflik</b>. Där finns bland annat Ayat al-Kursi, de två sista verserna i al-Baqara, Surat al-Mulk och Profetens ﷺ ad'iyah före sömnen – i helt svart, lugnt för ögonen." },
     { sel: null, demo: "themes", t: "Välj ditt tema", d: "Appen har fyra teman. Morgonen är alltid ljus och beige, och temat bestämmer färgen på kvällen. Du väljer tema under <b>inställningar</b>." },
     { sel: null, t: "Nu är du redo", d: "Må Allah underlätta för dig och acceptera din dhikr. 🤍" }
@@ -784,42 +782,6 @@
   }
   if (window.speechSynthesis) speechSynthesis.getVoices();
 
-  // ---------- Påminnelser (.ics-kalenderfil) ----------
-  function ics() {
-    const pad = (n) => String(n).padStart(2, "0");
-    const d = new Date();
-    const date = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
-    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-    const ev = (uid, t, title, desc) => {
-      const [hh, mm] = t.split(":");
-      return [
-        "BEGIN:VEVENT",
-        "UID:" + uid + "@adhkar-app",
-        "DTSTAMP:" + stamp,
-        "DTSTART:" + date + "T" + hh + mm + "00",
-        "DURATION:PT15M",
-        "RRULE:FREQ=DAILY",
-        "SUMMARY:" + title,
-        "DESCRIPTION:" + desc,
-        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, "TRIGGER:PT0M", "END:VALARM",
-        "END:VEVENT"
-      ].join("\r\n");
-    };
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Adhkar//SV", "CALSCALE:GREGORIAN",
-      ev("sabah", settings.timeS, "Morgonens adhkar ☀️", "Dags för Adhkar al-Sabah."),
-      ev("masa", settings.timeM, "Kvällens adhkar 🌙", "Dags för Adhkar al-Masa."),
-      "END:VCALENDAR"].join("\r\n");
-  }
-  $("#addCal").addEventListener("click", () => {
-    const blob = new Blob([ics()], { type: "text/calendar" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "adhkar-paminnelser.ics";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    toast("Öppna filen och välj Lägg till i kalendern.");
-  });
-
   // ---------- Händelser ----------
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
     stopAll();
@@ -848,8 +810,6 @@
   $("#vibrate").addEventListener("change", (e) => { settings.vibrate = e.target.checked; saveSettings(); if (e.target.checked) buzz(60); });
   if (!canVibrate) { const r = $("#vibrate").closest(".row"); if (r) r.hidden = true; }
 
-  $("#timeS").addEventListener("change", (e) => { settings.timeS = e.target.value || "07:00"; saveSettings(); });
-  $("#timeM").addEventListener("change", (e) => { settings.timeM = e.target.value || "17:00"; saveSettings(); });
   document.querySelectorAll("#sizeSeg button").forEach((b) => b.addEventListener("click", () => { settings.size = b.dataset.size; saveSettings(); applySettings(); }));
   document.querySelectorAll("#modeSeg button").forEach((b) => b.addEventListener("click", () => { settings.mode = b.dataset.mode; saveSettings(); applySettings(); render(); window.scrollTo({ top: 0 }); }));
   // Piltangenter i fokusläge (dator)
