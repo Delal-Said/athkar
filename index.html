@@ -432,6 +432,20 @@ body.hide-src .srcline{display:none}
 .themes .sw{width:42px;height:42px}
 #themeSeg .sw{box-shadow:0 0 0 2px #fffdf8,0 0 0 3.5px #b08a3e}
 
+
+/* ---- Natt: helt svart, lugnt för ögonen i sängen ---- */
+body.night.night.evening{--bg:#000;--card:#080808;--soft:#111;--line:#1e1c18;--ink:#ece6da;--sv-ink:#a8a194;--muted:#77726a;
+  --accent:#c9a862;--accent-2:#9c7f40;--gold:#c2a15c;--gold-hi:#e0c88e;--gold-lo:#856630;--sage:#8fbba8;--sage-bg:#0f1a16;--amber:#d9a96c;--amber-bg:#1b150d;--pat:none;
+  --shadow:0 2px 6px rgba(0,0,0,.6),0 16px 40px rgba(0,0,0,.6)}
+body.night{background:#000}
+body.night .counter.soft{background:#0b0a08}
+#tab-n[hidden]{display:none}
+.tabs.three .tab{flex:1 1 auto;gap:4px;padding:6px;font-size:.98rem}
+.tabs.three .tab svg{width:16px;height:16px;flex:none}
+.tabs.three #tab-n svg{width:18px;height:18px}
+label .sub{display:block;font-size:.82em;opacity:.65;font-weight:400}
+.how{font-family:"Cormorant",serif;font-style:italic;font-size:calc(var(--sv-size) * 1.05);line-height:1.35;color:var(--muted);text-align:center;margin:0 0 .5em}
+.fcard .how{font-size:calc(var(--sv-size) * min(var(--k),1.05) * 1.02);padding:0 20px;margin:0 0 6px}
 @media (min-width:600px){:root{--ar-size:2rem}}
 @supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -461,6 +475,10 @@ body.hide-src .srcline{display:none}
     <button class="tab" role="tab" id="tab-m" aria-selected="false" data-s="m">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
       Kväll
+    </button>
+    <button class="tab" role="tab" id="tab-n" aria-selected="false" data-s="n" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 16A6.5 6.5 0 1 1 7.5 7a5.2 5.2 0 0 0 6 9z"/><path d="M14.5 9.5h3l-3 3h3" stroke-width="1.5"/><path d="M18.5 3.5h4l-4 4h4" stroke-width="1.6"/></svg>
+      Natt
     </button>
   </div>
   <div class="progress"><div class="bar"><i id="bar"></i></div><span id="ptext">0 / 0</span></div>
@@ -497,6 +515,7 @@ body.hide-src .srcline{display:none}
         <button data-mode="list" aria-pressed="false">Lista</button>
       </div>
     </div>
+    <div class="row"><label for="nightTab">Visa nattflik<small class="sub">Du'or före sömnen</small></label><input type="checkbox" class="switch" id="nightTab"></div>
     <p class="note"><b>Fokus</b> (standard): en du'a i taget – tryck på texten eller räknaren, appen går vidare själv när du är klar. Svep eller använd pilarna för att byta. <b>Lista:</b> alla adhkar under varandra.</p>
 
     <h3>Tema</h3>
@@ -537,6 +556,7 @@ body.hide-src .srcline{display:none}
     <p class="note">Texterna och antalet repetitioner följer <i>Hisn al-Muslim</i> av Sa'id ibn Ali al-Qahtani. De svenska översättningarna är skrivna för att vara lätta att förstå och återger meningen, inte ordagrant. Koranens översättning är en tolkning av betydelsen. Lärda bedömer vissa hadither olika – fråga gärna en kunnig person om du vill veta mer.</p>
     <p class="note">Översättningarna av Ayat al-Kursi, Surat al-Ikhlas, Surat al-Falaq och Surat an-Nas är hämtade oförändrad från <i>Svensk översättning – Rowad översättning</i>, QuranEnc.com, version 1.0.2.</p>
     <p class="note" id="audioNote"></p>
+    <p class="note">Nattens recitation av al-Baqara 2:285–286 och Surat al-Mulk läses av Saad al-Ghamdi och kommer från det öppna projektet quranjson (MIT-licens). Den arabiska Koran-texten i nattfliken kommer från QuranEnc.com via quran-json (CC BY-SA 4.0).</p>
   </div>
 </dialog>
 

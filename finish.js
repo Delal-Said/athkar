@@ -29,5 +29,18 @@ window.FINISH = {
     ],
     close: "Vila med ett lugnt hjärta. Du har lämnat natten i Allahs händer."
   },
+  n: {
+    title: "Din natt är omsluten av dhikr",
+    ar: "أَنَامَكُمُ اللَّهُ فِي حِفْظِهِ، وَتَقَبَّلَ مِنْكُمْ ذِكْرَكُمْ، وَجَعَلَ لَيْلَتَكُمْ سَكِينَةً",
+    sv: "Må Allah låta dig sova i Hans skydd, acceptera din dhikr och göra din natt fridfull.",
+    lead: "Glada budskap för dig i natt, in sha Allah:",
+    news: [
+      { id: "n-kursi", t: "Du läste Ayat al-Kursi – du har en beskyddare från Allah hela natten, och ingen shaytan kommer nära dig förrän det blir morgon.", src: "al-Bukhari 2311" },
+      { id: "baqara", t: "Du läste de två sista verserna i al-Baqara – de räcker för dig i natt.", src: "al-Bukhari 5009" },
+      { id: "mulk3", t: "Du läste Surat al-Mulk – suran som ber för den som läser den.", src: "at-Tirmidhi 2891" },
+      { id: "aslamtu", t: "Du överlämnade dig till Allah som det sista före sömnen. Den som dör den natten dör på fitra.", src: "al-Bukhari 247" }
+    ],
+    close: "Sov gott med ett lugnt hjärta. Du har lämnat natten i Allahs händer."
+  },
   verse: { ar: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾", sv: "Sannerligen, i åminnelsen av Allah finner hjärtan ro. (Koranen 13:28)" }
 };

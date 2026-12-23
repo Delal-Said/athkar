@@ -8,6 +8,14 @@
 // Inspelningarna läser morgonversionen. För ad'iyah där kvällsversionen har andra ord
 // (t.ex. أمسينا i stället för أصبحنا) visas en kort förklaring på kvällen.
 window.AUDIO = {
+  // Natt (före sömnen). hander = al-Ikhlas, al-Falaq och an-Nas efter varandra.
+  // baqara och mulk1–3: Saad al-Ghamdis recitation, vers för vers ur projektet
+  // semarketir/quranjson (MIT-licens), ihopsatta per kort.
+  hander: "hander.mp3", "n-kursi": "kursi.mp3", baqara: "baqara.mp3",
+  mulk1: "mulk1.mp3", mulk2: "mulk2.mp3", mulk3: "mulk3.mp3",
+  janbi: "janbi.mp3", khalaqta: "khalaqta.mp3", qini: "qini.mp3", amutu: "amutu.mp3",
+  tasbih: "tasbih.mp3", rabba: "rabba.mp3", atamana: "atamana.mp3", "n-alim": "alim.mp3", aslamtu: "aslamtu.mp3",
+
   kursi: "kursi.mp3",
   ikhlas: "ikhlas.mp3",
   falaq: "falaq.mp3",

@@ -1,5 +1,7 @@
 // Gör appen tillgänglig utan internet. Höj versionen när filerna ändras.
-const CACHE = "adhkar-v58";
+const CACHE = "adhkar-v59";
+// Nattens ljud ligger i en egen cache som appen fyller när nattfliken slås på.
+const NIGHT = "adhkar-night-1";
 const FILES = [
   "./", "index.html", "app.js", "data.js", "finish.js", "audio/audio.js", "manifest.webmanifest",
   "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-arabic-700-normal.woff2", "fonts/cormorant-garamond-latin-500-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2", "fonts/cormorant-garamond-latin-700-normal.woff2", "fonts/cormorant-garamond-latin-500-italic.woff2",
@@ -10,7 +12,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== NIGHT).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;

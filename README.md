@@ -29,3 +29,13 @@ Inspelningarna läser morgonversionen. På kvällen visar appen vilka ord som sk
 ## Typsnitt
 
 Arabiska texten visas med Amiri (SIL Open Font License, se `fonts/OFL-Amiri.txt`).
+
+
+## Natt (före sömnen)
+
+En valbar nattflik (Inställningar → Visa nattflik) med du'or före sömnen enligt Hisn al-Muslim, al-Baqara 2:285–286 och Surat al-Mulk i tre delar.
+
+- Ljud för sömn-du'orna: Hisn al-Muslim via Islamic-Pro-azkar-API (MIT).
+- Recitation av al-Baqara och al-Mulk: Saad al-Ghamdi via semarketir/quranjson (MIT), se audio/LICENSE-quranjson.txt.
+- Arabisk Koran-text (uthmani): QuranEnc.com via npm-paketet quran-json (CC BY-SA 4.0).
+- Nattens ljud laddas ner för offlinebruk först när nattfliken slås på.

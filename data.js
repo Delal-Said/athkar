@@ -1,6 +1,7 @@
 // Morgon- och kvällsadhkar enligt Hisn al-Muslim (Sa'id al-Qahtani).
 // ar / sv: { s: morgon, m: kväll } – om bara "a" anges gäller samma text båda gångerna.
-// only: "s" = bara morgon, "m" = bara kväll.
+// only: "s" = bara morgon, "m" = bara kväll, "n" = bara natten (före sömnen).
+// how: kort instruktion som visas ovanför den arabiska texten.
 // audio: lägg ljudfiler i audio/ med namnet <id>-s.mp3 / <id>-m.mp3 (eller <id>.mp3 om samma).
 
 window.ADHKAR = [
@@ -88,8 +89,8 @@ window.ADHKAR = [
       m: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ"
     },
     sv: {
-      s: "O Allah, denna morgon tar jag Dig till vittne, och jag tar dem som bär Din tron, Dina änglar och hela Din skapelse till vittnen: att Du är Allah, att det inte finns någon gud utom Du, den Ende utan partner, och att Muhammad är Din tjänare och Ditt sändebud.",
-      m: "O Allah, denna kväll tar jag Dig till vittne, och jag tar dem som bär Din tron, Dina änglar och hela Din skapelse till vittnen: att Du är Allah, att det inte finns någon gud utom Du, den Ende utan partner, och att Muhammad är Din tjänare och Ditt sändebud."
+      s: "O Allah, denna morgon tar jag Dig till vittne, och jag tar dem som bär Din tron, Dina änglar och hela Din skapelse till vittnen: att Du är Allah, att det inte finns någon gud värd dyrkan förutom Du, den Ende utan partner, och att Muhammad är Din tjänare och Ditt sändebud.",
+      m: "O Allah, denna kväll tar jag Dig till vittne, och jag tar dem som bär Din tron, Dina änglar och hela Din skapelse till vittnen: att Du är Allah, att det inte finns någon gud värd dyrkan förutom Du, den Ende utan partner, och att Muhammad är Din tjänare och Ditt sändebud."
     },
     fadl: "I hadithen står det att den som säger den en gång får en fjärdedel av sig befriad från Elden, och den som säger den fyra gånger blir helt befriad från Elden.",
     source: "Abu Dawud 5069."
@@ -141,7 +142,7 @@ window.ADHKAR = [
     title: "Du som vet det dolda",
     count: 1,
     ar: { a: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ" },
-    sv: { a: "O Allah, Du som vet både det dolda och det synliga, som skapade himlarna och jorden, Herre och Ägare av allting. Jag vittnar om att det inte finns någon gud utom Du. Jag söker skydd hos Dig mot det onda i mig själv, mot det onda från Satan och hans lockelser, och mot att jag gör något ont mot mig själv eller mot en annan muslim." },
+    sv: { a: "O Allah, Du som vet både det dolda och det synliga, som skapade himlarna och jorden, Herre och Ägare av allting. Jag vittnar om att det inte finns någon gud värd dyrkan förutom Du. Jag söker skydd hos Dig mot det onda i mig själv, mot det onda från Satan och hans lockelser, och mot att jag gör något ont mot mig själv eller mot en annan muslim." },
     fadl: "Profeten ﷺ lärde Abu Bakr att säga detta på morgonen, på kvällen och när han går och lägger sig. Det skyddar dig mot det onda inom dig och utifrån.",
     source: "at-Tirmidhi 3392, Abu Dawud 5067."
   },
@@ -267,5 +268,160 @@ window.ADHKAR = [
     sv: { a: "O Allah, sänd Din välsignelse och Din frid över vår profet Muhammad." },
     fadl: "Profeten ﷺ sa: Den som ber om välsignelser över mig tio gånger på morgonen och tio gånger på kvällen får min förbön på Domedagen. Och den som ber om välsignelse över honom en gång – Allah välsignar honom tio gånger.",
     source: "at-Tabarani. Bedömd som hasan av al-Albani (Sahih at-Targhib 656). Muslim 408."
+  },
+  // ---- Natt: före sömnen (only: "n") ----
+  {
+    id: "hander",
+    title: "Blås i händerna och stryk över kroppen",
+    count: 3,
+    only: "n",
+    how: "Håll ihop händerna med handflatorna uppåt och blås lätt i dem. Läs de tre suraerna och stryk sedan händerna över så mycket av kroppen du når – börja med huvudet och ansiktet och fortsätt nedåt.",
+    ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾\n﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾\n﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾" },
+    sv: { a: "Säg: ”Han är Gud, den Ende. Gud är den Suveräne [som alla varelser behöver]. Han har varken fött eller blivit född, och ingen är hans like.” (Koranen 112)\nSäg: ”Jag söker skydd hos morgonljusets Herre, mot det onda i det han har skapat, och mot det onda i nattens mörker när det tätnar, och mot det onda hos de som blåser på knutar [för att binda en besvärjelse], och mot den avundsjukes ondska, när avunden griper honom.” (Koranen 113)\nSäg: ”Jag söker skydd hos människornas Herre, människornas Konung, människornas Gud; mot viskarens ondska – han som drar sig undan, och som ingjuter [onda] tankar i människors bröst, vare sig han hör till jinnerna eller människorna.” (Koranen 114)" },
+    fadl: "Varje kväll när Profeten ﷺ gick och lade sig samlade han händerna, blåste lätt i dem och läste al-Ikhlas, al-Falaq och an-Nas. Sedan strök han händerna över så mycket av kroppen han kunde, och det gjorde han tre gånger.",
+    source: "al-Bukhari 5017, Muslim 2192. Svensk översättning av suraerna: Rowad-översättningen, QuranEnc.com, version 1.0.2."
+  },
+  {
+    id: "n-kursi",
+    title: "Ayat al-Kursi",
+    count: 1,
+    only: "n",
+    ar: { a: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾" },
+    sv: { a: "Jag söker skydd hos Allah mot den förbannade Satan.\nGud – ingen är värd dyrkan utom han, den Levande, alltings Upprätthållare. Varken slummer eller sömn drabbar honom. Allt i himlarna och på jorden tillhör honom. Vem kan medla hos honom utan hans tillåtelse? Han känner till allt som har skett i deras förflutna och allt som ska ske i deras framtid. De kan inte omfatta något av hans kunskap, annat än det han själv vill göra tillgängligt. Hans fotpall omsluter himlarna och jorden, och det tynger honom inte att bevara dem. Han är den Höge, den Väldige. (Koranen 2:255)" },
+    fadl: "Den som läser Ayat al-Kursi när han lägger sig har en beskyddare från Allah hela natten, och ingen shaytan kommer nära honom förrän det blir morgon.",
+    source: "al-Bukhari 2311. Svensk översättning av versen: Rowad-översättningen, QuranEnc.com, version 1.0.2."
+  },
+  {
+    id: "baqara",
+    title: "De två sista verserna i al-Baqara",
+    count: 1,
+    only: "n",
+    ar: { a: "﴿ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٖ مِّن رُّسُلِهِۦۚ وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ ۝ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ﴾" },
+    sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 2:285–286)" },
+    fadl: "Profeten ﷺ sa: Den som läser de två sista verserna i Surat al-Baqara på natten – de räcker för honom.",
+    source: "al-Bukhari 5009, Muslim 807."
+  },
+  {
+    id: "mulk1",
+    title: "Surat al-Mulk · del 1 av 3",
+    count: 1,
+    only: "n",
+    ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ ۝ ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلٗاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ ۝ ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتٖ طِبَاقٗاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتٖۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورٖ ۝ ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئٗا وَهُوَ حَسِيرٞ ۝ وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومٗا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ ۝ وَلِلَّذِينَ كَفَرُواْ بِرَبِّهِمۡ عَذَابُ جَهَنَّمَۖ وَبِئۡسَ ٱلۡمَصِيرُ ۝ إِذَآ أُلۡقُواْ فِيهَا سَمِعُواْ لَهَا شَهِيقٗا وَهِيَ تَفُورُ ۝ تَكَادُ تَمَيَّزُ مِنَ ٱلۡغَيۡظِۖ كُلَّمَآ أُلۡقِيَ فِيهَا فَوۡجٞ سَأَلَهُمۡ خَزَنَتُهَآ أَلَمۡ يَأۡتِكُمۡ نَذِيرٞ ۝ قَالُواْ بَلَىٰ قَدۡ جَآءَنَا نَذِيرٞ فَكَذَّبۡنَا وَقُلۡنَا مَا نَزَّلَ ٱللَّهُ مِن شَيۡءٍ إِنۡ أَنتُمۡ إِلَّا فِي ضَلَٰلٖ كَبِيرٖ ۝ وَقَالُواْ لَوۡ كُنَّا نَسۡمَعُ أَوۡ نَعۡقِلُ مَا كُنَّا فِيٓ أَصۡحَٰبِ ٱلسَّعِيرِ﴾" },
+    sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 67:1–10)" },
+    fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
+    source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400."
+  },
+  {
+    id: "mulk2",
+    title: "Surat al-Mulk · del 2 av 3",
+    count: 1,
+    only: "n",
+    ar: { a: "﴿فَٱعۡتَرَفُواْ بِذَنۢبِهِمۡ فَسُحۡقٗا لِّأَصۡحَٰبِ ٱلسَّعِيرِ ۝ إِنَّ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُم بِٱلۡغَيۡبِ لَهُم مَّغۡفِرَةٞ وَأَجۡرٞ كَبِيرٞ ۝ وَأَسِرُّواْ قَوۡلَكُمۡ أَوِ ٱجۡهَرُواْ بِهِۦٓۖ إِنَّهُۥ عَلِيمُۢ بِذَاتِ ٱلصُّدُورِ ۝ أَلَا يَعۡلَمُ مَنۡ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلۡخَبِيرُ ۝ هُوَ ٱلَّذِي جَعَلَ لَكُمُ ٱلۡأَرۡضَ ذَلُولٗا فَٱمۡشُواْ فِي مَنَاكِبِهَا وَكُلُواْ مِن رِّزۡقِهِۦۖ وَإِلَيۡهِ ٱلنُّشُورُ ۝ ءَأَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يَخۡسِفَ بِكُمُ ٱلۡأَرۡضَ فَإِذَا هِيَ تَمُورُ ۝ أَمۡ أَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يُرۡسِلَ عَلَيۡكُمۡ حَاصِبٗاۖ فَسَتَعۡلَمُونَ كَيۡفَ نَذِيرِ ۝ وَلَقَدۡ كَذَّبَ ٱلَّذِينَ مِن قَبۡلِهِمۡ فَكَيۡفَ كَانَ نَكِيرِ ۝ أَوَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ فَوۡقَهُمۡ صَـٰٓفَّـٰتٖ وَيَقۡبِضۡنَۚ مَا يُمۡسِكُهُنَّ إِلَّا ٱلرَّحۡمَٰنُۚ إِنَّهُۥ بِكُلِّ شَيۡءِۭ بَصِيرٌ ۝ أَمَّنۡ هَٰذَا ٱلَّذِي هُوَ جُندٞ لَّكُمۡ يَنصُرُكُم مِّن دُونِ ٱلرَّحۡمَٰنِۚ إِنِ ٱلۡكَٰفِرُونَ إِلَّا فِي غُرُورٍ﴾" },
+    sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 67:11–20)" },
+    fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
+    source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400."
+  },
+  {
+    id: "mulk3",
+    title: "Surat al-Mulk · del 3 av 3",
+    count: 1,
+    only: "n",
+    ar: { a: "﴿أَمَّنۡ هَٰذَا ٱلَّذِي يَرۡزُقُكُمۡ إِنۡ أَمۡسَكَ رِزۡقَهُۥۚ بَل لَّجُّواْ فِي عُتُوّٖ وَنُفُورٍ ۝ أَفَمَن يَمۡشِي مُكِبًّا عَلَىٰ وَجۡهِهِۦٓ أَهۡدَىٰٓ أَمَّن يَمۡشِي سَوِيًّا عَلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ ۝ قُلۡ هُوَ ٱلَّذِيٓ أَنشَأَكُمۡ وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَۚ قَلِيلٗا مَّا تَشۡكُرُونَ ۝ قُلۡ هُوَ ٱلَّذِي ذَرَأَكُمۡ فِي ٱلۡأَرۡضِ وَإِلَيۡهِ تُحۡشَرُونَ ۝ وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلۡوَعۡدُ إِن كُنتُمۡ صَٰدِقِينَ ۝ قُلۡ إِنَّمَا ٱلۡعِلۡمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٞ مُّبِينٞ ۝ فَلَمَّا رَأَوۡهُ زُلۡفَةٗ سِيٓـَٔتۡ وُجُوهُ ٱلَّذِينَ كَفَرُواْ وَقِيلَ هَٰذَا ٱلَّذِي كُنتُم بِهِۦ تَدَّعُونَ ۝ قُلۡ أَرَءَيۡتُمۡ إِنۡ أَهۡلَكَنِيَ ٱللَّهُ وَمَن مَّعِيَ أَوۡ رَحِمَنَا فَمَن يُجِيرُ ٱلۡكَٰفِرِينَ مِنۡ عَذَابٍ أَلِيمٖ ۝ قُلۡ هُوَ ٱلرَّحۡمَٰنُ ءَامَنَّا بِهِۦ وَعَلَيۡهِ تَوَكَّلۡنَاۖ فَسَتَعۡلَمُونَ مَنۡ هُوَ فِي ضَلَٰلٖ مُّبِينٖ ۝ قُلۡ أَرَءَيۡتُمۡ إِنۡ أَصۡبَحَ مَآؤُكُمۡ غَوۡرٗا فَمَن يَأۡتِيكُم بِمَآءٖ مَّعِينِۭ﴾" },
+    sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 67:21–30)" },
+    fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
+    source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400."
+  },
+  {
+    id: "janbi",
+    title: "Jag lägger mig i Ditt namn",
+    count: 1,
+    only: "n",
+    ar: { a: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ" },
+    sv: { a: "I Ditt namn, min Herre, lägger jag mig ner, och genom Dig reser jag mig. Om Du tar min själ i natt, ha då barmhärtighet med den. Och om Du låter den leva vidare, skydda den då så som Du skyddar Dina rättfärdiga tjänare." },
+    fadl: "Profeten ﷺ lärde ut denna du'a att säga när man har lagt sig på sin bädd.",
+    source: "al-Bukhari 6320, Muslim 2714."
+  },
+  {
+    id: "khalaqta",
+    title: "Min själ tillhör Dig",
+    count: 1,
+    only: "n",
+    ar: { a: "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ" },
+    sv: { a: "O Allah, Du har skapat min själ och Du tar den tillbaka. Dess död och dess liv tillhör Dig. Om Du låter den leva, skydda den då, och om Du låter den dö, förlåt den då. O Allah, jag ber Dig om välbefinnande." },
+    fadl: "Ibn 'Umar lärde ut denna du'a att säga när man lägger sig och berättade att han hade hört den från Profeten ﷺ.",
+    source: "Muslim 2712."
+  },
+  {
+    id: "qini",
+    title: "Skydda mig från Ditt straff",
+    count: 3,
+    only: "n",
+    how: "Lägg dig på höger sida och lägg höger hand under kinden.",
+    ar: { a: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ" },
+    sv: { a: "O Allah, skydda mig från Ditt straff den dag Du uppväcker Dina tjänare." },
+    fadl: "När Profeten ﷺ ville sova lade han sin högra hand under kinden och sa detta tre gånger.",
+    source: "Abu Dawud 5045, at-Tirmidhi 3398."
+  },
+  {
+    id: "amutu",
+    title: "I Ditt namn dör jag och lever jag",
+    count: 1,
+    only: "n",
+    ar: { a: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا" },
+    sv: { a: "I Ditt namn, o Allah, dör jag och lever jag." },
+    fadl: "Profeten ﷺ sa detta när han lade sig för att sova. Sömnen är som en liten död, och man lämnar natten i Allahs händer.",
+    source: "al-Bukhari 6324."
+  },
+  {
+    id: "tasbih",
+    title: "Lovprisning före sömnen",
+    count: 100,
+    only: "n",
+    how: "Säg SubhanAllah 33 gånger, Alhamdulillah 33 gånger och Allahu akbar 34 gånger – 100 tryck totalt.",
+    ar: { a: "سُبْحَانَ اللَّهِ ٣٣ ۝ الْحَمْدُ لِلَّهِ ٣٣ ۝ اللَّهُ أَكْبَرُ ٣٤" },
+    sv: { a: "Ära vare Allah (33 gånger), all lovprisning tillhör Allah (33 gånger), Allah är störst (34 gånger)." },
+    fadl: "Fatima och Ali bad Profeten ﷺ om en tjänare. Han lärde dem i stället att säga detta när de gick och lade sig, och sa att det var bättre för dem än en tjänare.",
+    source: "al-Bukhari 3705, Muslim 2727."
+  },
+  {
+    id: "rabba",
+    title: "Du är den Förste och den Siste",
+    count: 1,
+    only: "n",
+    ar: { a: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ" },
+    sv: { a: "O Allah, de sju himlarnas Herre, jordens Herre och den väldiga tronens Herre – vår Herre och allting Herre. Du som får kornet och kärnan att gro, och som sände ner Toran, Evangeliet och Koranen. Jag söker skydd hos Dig mot det onda i allt som Du håller i Din hand. O Allah, Du är den Förste – det finns inget före Dig. Du är den Siste – det finns inget efter Dig. Du är den Högste – det finns inget över Dig. Du är den Närmaste – det finns inget bortom Dig. Betala våra skulder åt oss och rädda oss från fattigdom." },
+    fadl: "Profeten ﷺ lärde sina följeslagare att säga detta när de lade sig på höger sida för att sova.",
+    source: "Muslim 2713."
+  },
+  {
+    id: "atamana",
+    title: "Tack för mat, dryck och ett hem",
+    count: 1,
+    only: "n",
+    ar: { a: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ" },
+    sv: { a: "All lovprisning tillhör Allah, som har gett oss mat och dryck, som har gett oss det vi behöver och gett oss ett hem. Hur många finns det inte som saknar någon som sörjer för dem och ger dem tak över huvudet." },
+    fadl: "Profeten ﷺ sa detta när han gick och lade sig – en stund av tacksamhet för det man så lätt tar för givet.",
+    source: "Muslim 2715."
+  },
+  {
+    id: "n-alim",
+    title: "Du som vet det dolda",
+    count: 1,
+    only: "n",
+    ar: { a: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ" },
+    sv: { a: "O Allah, Du som vet både det dolda och det synliga, som skapade himlarna och jorden, Herre och Ägare av allting. Jag vittnar om att det inte finns någon gud värd dyrkan förutom Du. Jag söker skydd hos Dig mot det onda i mig själv, mot det onda från Satan och hans lockelser, och mot att jag gör något ont mot mig själv eller mot en annan muslim." },
+    fadl: "Profeten ﷺ lärde Abu Bakr att säga detta på morgonen, på kvällen och när han går och lägger sig.",
+    source: "at-Tirmidhi 3392, Abu Dawud 5067."
+  },
+  {
+    id: "aslamtu",
+    title: "Jag överlämnar mig till Dig",
+    count: 1,
+    only: "n",
+    how: "Säg detta som det sista innan du somnar.",
+    ar: { a: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ" },
+    sv: { a: "O Allah, jag överlämnar mig själv till Dig, jag lämnar mina angelägenheter åt Dig, jag vänder mitt ansikte mot Dig och jag lutar min rygg mot Dig – med hopp och fruktan inför Dig. Det finns ingen tillflykt och ingen räddning från Dig utom hos Dig. Jag tror på Din Bok som Du har sänt ner och på Din profet som Du har sänt." },
+    fadl: "Profeten ﷺ sa: Om du säger detta som det sista innan du somnar och dör samma natt, då dör du på fitra – den rena naturen.",
+    source: "al-Bukhari 247, Muslim 2710."
   }
 ];

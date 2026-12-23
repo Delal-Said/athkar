@@ -14,7 +14,7 @@
   const audioNote = (id) => (NOTES[session] && NOTES[session][id]) || (NOTES.all && NOTES.all[id]) || "";
 
   // ---------- Inställningar ----------
-  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, size: "m", vibrate: true, timeS: "07:00", timeM: "17:00" }, store.get("settings", {}));
+  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, nightTab: false, size: "m", vibrate: true, timeS: "07:00", timeM: "17:00" }, store.get("settings", {}));
   const saveSettings = () => store.set("settings", settings);
   if (!settings.v4) { // källan är dold från början; man kan slå på den i inställningarna
     settings.showSrc = false;
@@ -26,6 +26,14 @@
     settings.v2 = settings.v3 = true;
     saveSettings();
   }
+  // Nattens ljud laddas ner för offlinebruk först när nattfliken slås på.
+  let nightCached = false;
+  function cacheNight() {
+    if (nightCached || !("caches" in window)) return;
+    nightCached = true;
+    const files = [...new Set(window.ADHKAR.filter((x) => x.only === "n").map((x) => window.AUDIO && window.AUDIO[x.id]).filter((f) => typeof f === "string"))];
+    caches.open("adhkar-night-1").then((c) => Promise.all(files.map((f) => c.match("audio/" + f).then((hit) => hit || c.add("audio/" + f))))).catch(() => {});
+  }
   const SIZES = { s: ["1.5rem", ".95rem"], m: ["1.85rem", "1.02rem"], l: ["2.3rem", "1.15rem"] };
   function applySettings() {
     document.body.classList.toggle("hide-sv", !settings.showSv);
@@ -34,6 +42,10 @@
     document.documentElement.style.setProperty("--ar-size", SIZES[settings.size][0]);
     document.documentElement.style.setProperty("--sv-size", SIZES[settings.size][1]);
     $("#showSv").checked = settings.showSv;
+    $("#nightTab").checked = settings.nightTab;
+    $("#tab-n").hidden = !settings.nightTab;
+    $(".tabs").classList.toggle("three", !!settings.nightTab);
+    if (settings.nightTab) cacheNight();
     $("#vibrate").checked = settings.vibrate;
     $("#timeS").value = settings.timeS;
     $("#timeM").value = settings.timeM;
@@ -72,19 +84,23 @@
   let session = store.get("forceSession", null) || (h >= 3 && h < 15 ? "s" : "m");
 
   // Räkningen nollställs automatiskt varje ny dag och för varje pass.
-  const today = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  // Natten räknas till dagen innan fram till kl. 06, så att räkningen inte nollställs vid midnatt.
+  const today = () => { const d = new Date(); if (session === "n" && d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
   const progKey = () => "progress:" + today() + ":" + session;
   // Var man senast var i fokusläget, per dag och pass
   const posKey = () => "pos:" + today() + ":" + session;
   let progress = {};
 
-  const items = () => window.ADHKAR.filter((x) => !x.only || x.only === session);
+  const items = () => window.ADHKAR.filter((x) => session === "n" ? x.only === "n" : (!x.only || x.only === session));
   const pick = (obj) => obj[session] || obj.a;
 
   // ---------- Rendera ----------
   function render() {
     progress = store.get(progKey(), {});
-    document.body.classList.toggle("evening", session === "m");
+    if (session === "n" && !settings.nightTab) session = (h >= 3 && h < 15 ? "s" : "m");
+    document.body.classList.toggle("evening", session !== "s");
+    document.body.classList.toggle("night", session === "n");
+    $("#tab-n").setAttribute("aria-selected", session === "n");
     $("#tab-s").setAttribute("aria-selected", session === "s");
     $("#tab-m").setAttribute("aria-selected", session === "m");
     list.innerHTML = "";
@@ -125,7 +141,7 @@
     el.innerHTML = `
       <div class="chead"><div class="num">${done ? "✓" : focusIdx + 1}</div><div class="ctitle"></div><div class="badge">${times}</div></div>
       <div class="ftext" role="button" aria-label="Tryck för att räkna">
-        <div class="fit"><p class="ar" lang="ar"></p><p class="sv"></p><p class="srcline"></p><p class="anote" hidden></p></div>
+        <div class="fit"><p class="how" hidden></p><p class="ar" lang="ar"></p><p class="sv"></p><p class="srcline"></p><p class="anote" hidden></p></div>
         <div class="sheet" hidden>
           <button class="iconbtn sclose" aria-label="Stäng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h4>Belöning & kunskap</h4><p class="ft"></p><p class="src"></p>
@@ -146,6 +162,7 @@
         <button class="navbtn" id="fNext" aria-label="Nästa">${ICON.next}</button>
       </div>`;
     setText(el.querySelector(".ctitle"), x.title);
+    if (x.how) { const hw = el.querySelector(".how"); hw.textContent = x.how; hw.hidden = false; }
     el.querySelector(".ar").textContent = pick(x.ar);
     setText(el.querySelector(".sv"), pick(x.sv));
     setText(el.querySelector(".ft"), x.fadl);
@@ -227,6 +244,7 @@
     el.innerHTML = `
       <div class="chead"><div class="num">${done ? "✓" : n}</div><div class="ctitle"></div><div class="badge">${times}</div></div>
       <div class="body">
+      <p class="how" hidden></p>
       <p class="ar" lang="ar"></p>
       <p class="sv"></p>
       <p class="srcline"></p>
@@ -246,6 +264,7 @@
       <div class="fadl"><h4>Belöning & kunskap</h4><p class="ft"></p><p class="src"></p></div>
       </div>`;
     setText(el.querySelector(".ctitle"), x.title);
+    if (x.how) { const hw = el.querySelector(".how"); hw.textContent = x.how; hw.hidden = false; }
     el.querySelector(".ar").textContent = pick(x.ar);
     setText(el.querySelector(".sv"), pick(x.sv));
     setText(el.querySelector(".ft"), x.fadl);
@@ -385,7 +404,7 @@
     const news = F.news.filter((n) => (progress[n.id] || 0) >= 1);
     box.innerHTML = `
       <div class="fin-star">${STAR}</div>
-      <p class="fin-kicker">${session === "s" ? "Morgonens adhkar är klara" : "Kvällens adhkar är klara"}</p>
+      <p class="fin-kicker">${session === "s" ? "Morgonens adhkar är klara" : session === "n" ? "Nattens adhkar är klara" : "Kvällens adhkar är klara"}</p>
       <h2 class="fin-title"></h2>
       <p class="fin-ar" lang="ar"></p>
       <p class="fin-sv"></p>
@@ -425,7 +444,7 @@
   const idxDlg = $("#indexDlg");
   function openIndex() {
     const all = items();
-    $("#indexTitle").textContent = session === "s" ? "Morgonens adhkar" : "Kvällens adhkar";
+    $("#indexTitle").textContent = session === "s" ? "Morgonens adhkar" : session === "n" ? "Nattens adhkar" : "Kvällens adhkar";
     const done = all.filter((y) => (progress[y.id] || 0) >= y.count).length;
     $("#indexSub").textContent = done + " av " + all.length + " klara · tryck för att gå direkt till en du'a";
     const ol = $("#indexList");
@@ -468,7 +487,7 @@
   // ---------- Genomgång första gången ----------
   const TOUR = [
     { sel: null, t: "Välkommen till Adhkar", d: "Här gör du dina adhkar på morgonen och kvällen, en du'a i taget. Den här korta genomgången visar hur appen fungerar." },
-    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet." },
+    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Vill du ha du'orna före sömnen kan du slå på en <b>nattflik</b> under Inställningar." },
     { sel: ".ftext", t: "Läs och räkna", d: "Här står du'an på arabiska med svensk översättning under. <b>Tryck var som helst på texten</b> för att räkna." },
     { sel: ".counter", t: "Räknaren", d: "Här ser du hur många gånger du har sagt du'an, till exempel <b>1 av 3</b>. Du kan också trycka här för att räkna. När du är klar går appen vidare till nästa du'a av sig själv." },
     { sel: ".markdone", t: "Klar-knappen", d: "Hinner du inte räkna alla gånger, till exempel <b>100 gånger</b>, trycker du på <b>Klar</b>. Då räknas du'an som gjord och du går vidare." },
@@ -531,7 +550,8 @@
   function stopThemeDemo() {
     if (!demoTimer && !document.body.classList.contains("demo-fade")) return;
     clearInterval(demoTimer); demoTimer = null;
-    document.body.classList.toggle("evening", session === "m");
+    document.body.classList.toggle("evening", session !== "s");
+    document.body.classList.toggle("night", session === "n");
     applySettings(); // tillbaka till ditt eget tema
     setTimeout(() => document.body.classList.remove("demo-fade"), 700);
   }
@@ -712,6 +732,10 @@
   $("#settingsBtn").addEventListener("click", () => (dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "")));
   $("#closeSettings").addEventListener("click", () => (dlg.close ? dlg.close() : dlg.removeAttribute("open")));
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  $("#nightTab").addEventListener("change", (e) => {
+    settings.nightTab = e.target.checked; saveSettings(); applySettings();
+    if (!settings.nightTab && session === "n") { session = (new Date().getHours() >= 3 && new Date().getHours() < 15) ? "s" : "m"; render(); }
+  });
   $("#showSv").addEventListener("change", (e) => { settings.showSv = e.target.checked; saveSettings(); applySettings(); });
   $("#showSrc").addEventListener("change", (e) => { settings.showSrc = e.target.checked; saveSettings(); applySettings(); });
   $("#vibrate").addEventListener("change", (e) => { settings.vibrate = e.target.checked; saveSettings(); if (e.target.checked) buzz(60); });
