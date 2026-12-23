@@ -303,8 +303,10 @@
   function markDone(el, x) {
     if ((progress[x.id] || 0) >= x.count) return; // redan klar
     progress[x.id] = x.count;
-    buzz([60, 80, 60]);
+    buzz(70); // en enda vibration
     store.set(progKey(), progress);
+    const cb = el.querySelector(".counter.soft");
+    if (cb) { cb.classList.add("instant"); cb.classList.remove("cpulse"); void cb.offsetWidth; cb.classList.add("cpulse"); }
     setCounter(el, x);
     completed(el, x);
     updateProgress(true);

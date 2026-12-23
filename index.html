@@ -367,6 +367,10 @@ body.evening .counter.soft .txt b{color:var(--gold-hi)}
 .frow .markdone.confirmed{background:var(--sage);border-color:var(--sage);color:var(--card);cursor:default;transition:background .7s ease,color .7s ease,border-color .7s ease}
 .frow .markdone.confirmed svg{color:var(--card)}
 .frow .markdone.pulse{animation:klarPulse 1.4s ease-out 3}
+/* Klar-knappen: räknaren blir full direkt och pulserar en gång, utan att räkna upp */
+.counter.soft.instant .fill,.counter.soft.instant .txt,.counter.soft.instant .ok{transition:none}
+.counter.soft.cpulse{animation:cPulse .9s ease-out 1}
+@keyframes cPulse{0%{transform:scale(1)}35%{transform:scale(1.035);box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 16%,transparent)}100%{transform:scale(1)}}
 @keyframes klarPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sage) 45%,transparent)}70%{box-shadow:0 0 0 10px color-mix(in srgb,var(--sage) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 
 /* ===== Genomgång första gången ===== */
