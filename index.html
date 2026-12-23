@@ -446,6 +446,11 @@ body.night .counter.soft{background:#0b0a08}
 label .sub{display:block;font-size:.82em;opacity:.65;font-weight:400}
 .how{font-family:"Cormorant",serif;font-style:italic;font-size:calc(var(--sv-size) * 1.05);line-height:1.35;color:var(--muted);text-align:center;margin:0 0 .5em}
 .fcard .how{font-size:calc(var(--sv-size) * min(var(--k),1.05) * 1.02);padding:0 20px;margin:0 0 6px}
+.trbtn{display:block;margin:10px auto 0;border:1px solid var(--frame);background:transparent;color:var(--gold-lo);font-family:"Cormorant",serif;font-style:italic;font-size:1.05rem;padding:6px 16px;border-radius:999px}
+body.evening .trbtn{color:var(--gold-hi)}
+.trbtn[hidden],.fcard .sv[hidden]{display:none}
+.trsheet .tt{white-space:pre-line;font-size:var(--sv-size);line-height:1.65}
+.tclose{float:right;margin:-8px -8px 0 0}
 @media (min-width:600px){:root{--ar-size:2rem}}
 @supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

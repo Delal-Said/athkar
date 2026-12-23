@@ -141,10 +141,14 @@
     el.innerHTML = `
       <div class="chead"><div class="num">${done ? "✓" : focusIdx + 1}</div><div class="ctitle"></div><div class="badge">${times}</div></div>
       <div class="ftext" role="button" aria-label="Tryck för att räkna">
-        <div class="fit"><p class="how" hidden></p><p class="ar" lang="ar"></p><p class="sv"></p><p class="srcline"></p><p class="anote" hidden></p></div>
+        <div class="fit"><p class="how" hidden></p><p class="ar" lang="ar"></p><p class="sv"></p><button class="trbtn" hidden>Visa översättning</button><p class="srcline"></p><p class="anote" hidden></p></div>
         <div class="sheet" hidden>
           <button class="iconbtn sclose" aria-label="Stäng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h4>Belöning & kunskap</h4><p class="ft"></p><p class="src"></p>
+        </div>
+        <div class="sheet trsheet" hidden>
+          <button class="iconbtn tclose" aria-label="Stäng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <h4>Översättning</h4><p class="tt"></p>
         </div>
       </div>
       <div class="frow">
@@ -178,8 +182,17 @@
 
     const sheet = el.querySelector(".sheet");
     const rw = el.querySelector(".reward");
-    const toggleSheet = (open) => { sheet.hidden = !open; rw.setAttribute("aria-expanded", open); rw.classList.toggle("on", open); };
-    el.querySelector(".ftext").addEventListener("click", (e) => { if (!sheet.hidden || e.target.closest(".sheet")) return; tap(el, x, true); });
+    const trs = el.querySelector(".trsheet");
+    const toggleSheet = (open) => { sheet.hidden = !open; rw.setAttribute("aria-expanded", open); rw.classList.toggle("on", open); if (open) trs.hidden = true; };
+    // Långa Koran-texter: översättningen bakom en knapp, på en egen sida som Belöning
+    if (x.svHidden) {
+      el.querySelector(".fit .sv").hidden = true;
+      const tb = el.querySelector(".trbtn"); tb.hidden = false;
+      setText(el.querySelector(".tt"), pick(x.sv));
+      tb.addEventListener("click", (e) => { e.stopPropagation(); toggleSheet(false); trs.hidden = false; });
+      el.querySelector(".tclose").addEventListener("click", (e) => { e.stopPropagation(); trs.hidden = true; });
+    }
+    el.querySelector(".ftext").addEventListener("click", (e) => { if (!sheet.hidden || !trs.hidden || e.target.closest(".sheet")) return; tap(el, x, true); });
     el.querySelector(".sclose").addEventListener("click", (e) => { e.stopPropagation(); toggleSheet(false); });
     rw.addEventListener("click", () => toggleSheet(sheet.hidden));
     el.querySelector(".counter").addEventListener("click", () => tap(el, x));

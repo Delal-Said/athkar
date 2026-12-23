@@ -1,6 +1,7 @@
 // Morgon- och kvällsadhkar enligt Hisn al-Muslim (Sa'id al-Qahtani).
 // ar / sv: { s: morgon, m: kväll } – om bara "a" anges gäller samma text båda gångerna.
 // only: "s" = bara morgon, "m" = bara kväll, "n" = bara natten (före sömnen).
+// svHidden: översättningen visas bakom knappen "Visa översättning" (för långa Koran-texter).
 // how: kort instruktion som visas ovanför den arabiska texten.
 // audio: lägg ljudfiler i audio/ med namnet <id>-s.mp3 / <id>-m.mp3 (eller <id>.mp3 om samma).
 
@@ -297,9 +298,10 @@ window.ADHKAR = [
     count: 1,
     only: "n",
     ar: { a: "﴿ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٖ مِّن رُّسُلِهِۦۚ وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ ۝ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ﴾" },
-    sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 2:285–286)" },
+    sv: { a: "Sändebudet tror på det som har uppenbarats för honom från hans Herre, och de troende tror likaså. Alla tror de på Gud, hans änglar, hans skrifter och hans sändebud, [och de säger:] ”Vi gör ingen åtskillnad mellan något av hans sändebud.” Och de säger: ”Vi hör och vi lyder. Förlåt oss, Herre, du är slutmålet för allas färd!” Gud ålägger ingen människa mer än vad hon förmår. Hon ska belönas för det goda hon gjort och hållas till svars för det dåliga. ”Herre! Ställ oss inte till svars om vi glömmer eller begår misstag. Herre! Lägg inte på oss en sådan börda som du lade på våra föregångare. Herre! Ålägg oss inte sådant som ligger bortom vår förmåga. Ha överseende med oss, förlåt oss och förbarma dig över oss. Du är vår Beskyddare så ge oss seger över det otrogna folket!” (Koranen 2:285–286)" },
+    svHidden: true,
     fadl: "Profeten ﷺ sa: Den som läser de två sista verserna i Surat al-Baqara på natten – de räcker för honom.",
-    source: "al-Bukhari 5009, Muslim 807."
+    source: "al-Bukhari 5009, Muslim 807. Svensk översättning av verserna: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
   {
     id: "mulk1",
@@ -308,6 +310,7 @@ window.ADHKAR = [
     only: "n",
     ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ ۝ ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلٗاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ ۝ ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتٖ طِبَاقٗاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتٖۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورٖ ۝ ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئٗا وَهُوَ حَسِيرٞ ۝ وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومٗا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ ۝ وَلِلَّذِينَ كَفَرُواْ بِرَبِّهِمۡ عَذَابُ جَهَنَّمَۖ وَبِئۡسَ ٱلۡمَصِيرُ ۝ إِذَآ أُلۡقُواْ فِيهَا سَمِعُواْ لَهَا شَهِيقٗا وَهِيَ تَفُورُ ۝ تَكَادُ تَمَيَّزُ مِنَ ٱلۡغَيۡظِۖ كُلَّمَآ أُلۡقِيَ فِيهَا فَوۡجٞ سَأَلَهُمۡ خَزَنَتُهَآ أَلَمۡ يَأۡتِكُمۡ نَذِيرٞ ۝ قَالُواْ بَلَىٰ قَدۡ جَآءَنَا نَذِيرٞ فَكَذَّبۡنَا وَقُلۡنَا مَا نَزَّلَ ٱللَّهُ مِن شَيۡءٍ إِنۡ أَنتُمۡ إِلَّا فِي ضَلَٰلٖ كَبِيرٖ ۝ وَقَالُواْ لَوۡ كُنَّا نَسۡمَعُ أَوۡ نَعۡقِلُ مَا كُنَّا فِيٓ أَصۡحَٰبِ ٱلسَّعِيرِ﴾" },
     sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 67:1–10)" },
+    svHidden: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400."
   },
@@ -318,6 +321,7 @@ window.ADHKAR = [
     only: "n",
     ar: { a: "﴿فَٱعۡتَرَفُواْ بِذَنۢبِهِمۡ فَسُحۡقٗا لِّأَصۡحَٰبِ ٱلسَّعِيرِ ۝ إِنَّ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُم بِٱلۡغَيۡبِ لَهُم مَّغۡفِرَةٞ وَأَجۡرٞ كَبِيرٞ ۝ وَأَسِرُّواْ قَوۡلَكُمۡ أَوِ ٱجۡهَرُواْ بِهِۦٓۖ إِنَّهُۥ عَلِيمُۢ بِذَاتِ ٱلصُّدُورِ ۝ أَلَا يَعۡلَمُ مَنۡ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلۡخَبِيرُ ۝ هُوَ ٱلَّذِي جَعَلَ لَكُمُ ٱلۡأَرۡضَ ذَلُولٗا فَٱمۡشُواْ فِي مَنَاكِبِهَا وَكُلُواْ مِن رِّزۡقِهِۦۖ وَإِلَيۡهِ ٱلنُّشُورُ ۝ ءَأَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يَخۡسِفَ بِكُمُ ٱلۡأَرۡضَ فَإِذَا هِيَ تَمُورُ ۝ أَمۡ أَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يُرۡسِلَ عَلَيۡكُمۡ حَاصِبٗاۖ فَسَتَعۡلَمُونَ كَيۡفَ نَذِيرِ ۝ وَلَقَدۡ كَذَّبَ ٱلَّذِينَ مِن قَبۡلِهِمۡ فَكَيۡفَ كَانَ نَكِيرِ ۝ أَوَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ فَوۡقَهُمۡ صَـٰٓفَّـٰتٖ وَيَقۡبِضۡنَۚ مَا يُمۡسِكُهُنَّ إِلَّا ٱلرَّحۡمَٰنُۚ إِنَّهُۥ بِكُلِّ شَيۡءِۭ بَصِيرٌ ۝ أَمَّنۡ هَٰذَا ٱلَّذِي هُوَ جُندٞ لَّكُمۡ يَنصُرُكُم مِّن دُونِ ٱلرَّحۡمَٰنِۚ إِنِ ٱلۡكَٰفِرُونَ إِلَّا فِي غُرُورٍ﴾" },
     sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 67:11–20)" },
+    svHidden: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400."
   },
@@ -328,6 +332,7 @@ window.ADHKAR = [
     only: "n",
     ar: { a: "﴿أَمَّنۡ هَٰذَا ٱلَّذِي يَرۡزُقُكُمۡ إِنۡ أَمۡسَكَ رِزۡقَهُۥۚ بَل لَّجُّواْ فِي عُتُوّٖ وَنُفُورٍ ۝ أَفَمَن يَمۡشِي مُكِبًّا عَلَىٰ وَجۡهِهِۦٓ أَهۡدَىٰٓ أَمَّن يَمۡشِي سَوِيًّا عَلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ ۝ قُلۡ هُوَ ٱلَّذِيٓ أَنشَأَكُمۡ وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَۚ قَلِيلٗا مَّا تَشۡكُرُونَ ۝ قُلۡ هُوَ ٱلَّذِي ذَرَأَكُمۡ فِي ٱلۡأَرۡضِ وَإِلَيۡهِ تُحۡشَرُونَ ۝ وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلۡوَعۡدُ إِن كُنتُمۡ صَٰدِقِينَ ۝ قُلۡ إِنَّمَا ٱلۡعِلۡمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٞ مُّبِينٞ ۝ فَلَمَّا رَأَوۡهُ زُلۡفَةٗ سِيٓـَٔتۡ وُجُوهُ ٱلَّذِينَ كَفَرُواْ وَقِيلَ هَٰذَا ٱلَّذِي كُنتُم بِهِۦ تَدَّعُونَ ۝ قُلۡ أَرَءَيۡتُمۡ إِنۡ أَهۡلَكَنِيَ ٱللَّهُ وَمَن مَّعِيَ أَوۡ رَحِمَنَا فَمَن يُجِيرُ ٱلۡكَٰفِرِينَ مِنۡ عَذَابٍ أَلِيمٖ ۝ قُلۡ هُوَ ٱلرَّحۡمَٰنُ ءَامَنَّا بِهِۦ وَعَلَيۡهِ تَوَكَّلۡنَاۖ فَسَتَعۡلَمُونَ مَنۡ هُوَ فِي ضَلَٰلٖ مُّبِينٖ ۝ قُلۡ أَرَءَيۡتُمۡ إِنۡ أَصۡبَحَ مَآؤُكُمۡ غَوۡرٗا فَمَن يَأۡتِيكُم بِمَآءٖ مَّعِينِۭ﴾" },
     sv: { a: "Den svenska översättningen (Rowad-översättningen, QuranEnc.com) läggs in snart. (Koranen 67:21–30)" },
+    svHidden: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400."
   },
