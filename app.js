@@ -250,7 +250,9 @@
     if (!cur || reduce) { focusIdx = next; renderFocus(d > 0 ? "next" : "prev"); return; }
     moving = true;
     cur.classList.add(d > 0 ? "out-next" : "out-prev");
-    setTimeout(() => { focusIdx = next; renderFocus(d > 0 ? "next" : "prev"); moving = false; }, fast ? 140 : 260);
+    if (fast) cur.classList.add("fast");
+    const dir = (d > 0 ? "next" : "prev") + (fast ? " fast" : "");
+    setTimeout(() => { focusIdx = next; renderFocus(dir); moving = false; }, fast ? 90 : 200);
   }
 
   function card(x, n) {
@@ -377,10 +379,14 @@
         md.classList.remove("pulse"); void md.offsetWidth; md.classList.add("pulse"); // mjuk puls när du'an blir klar
       } else md.hidden = true;
     }
+    if (settings.mode === "focus" && x.nextPart) { // del av en sura: bläddra vidare direkt, utan paus
+      if (items()[focusIdx] === x) go(1, undefined, true);
+      return;
+    }
     if (settings.mode === "focus") {
       const left = items().some((y) => (progress[y.id] || 0) < y.count);
       if (!left) {
-        setTimeout(() => { const c = list.querySelector(".fcard"); if (c) c.classList.add("out-next"); setTimeout(showFinishFocus, 300); }, 500);
+        setTimeout(() => { const c = list.querySelector(".fcard"); if (c) c.classList.add("out-next"); setTimeout(showFinishFocus, 300); }, 350);
         return;
       }
       // gå till nästa som inte är klar (framåt, annars från början)
@@ -390,7 +396,7 @@
         let n = all.findIndex((y, i) => i > focusIdx && (progress[y.id] || 0) < y.count);
         if (n === -1) n = all.findIndex((y) => (progress[y.id] || 0) < y.count);
         if (n !== -1) go(n > focusIdx ? 1 : -1, n);
-      }, 500);
+      }, 350);
       return;
     }
     // Gå vidare till nästa som inte är klar

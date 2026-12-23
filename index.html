@@ -288,10 +288,12 @@ body.evening .counter.soft .ok{color:var(--gold-hi)}
 .fcard .num,.fcard .ctitle{transition:background .8s ease,color .8s ease,border-color .8s ease}
 .card.fcard{transition:border-color .8s ease}
 /* övergångar mellan ad'iyah */
-.fcard.slide-next{animation:softIn .45s cubic-bezier(.22,.61,.36,1) both}
-.fcard.slide-prev{animation:softInL .45s cubic-bezier(.22,.61,.36,1) both}
-.fcard.out-next{animation:softOut .26s ease-in both}
-.fcard.out-prev{animation:softOutR .26s ease-in both}
+.fcard.slide-next{animation:softIn .32s cubic-bezier(.22,.61,.36,1) both}
+.fcard.slide-prev{animation:softInL .32s cubic-bezier(.22,.61,.36,1) both}
+.fcard.out-next{animation:softOut .2s ease-in both}
+.fcard.out-prev{animation:softOutR .2s ease-in both}
+.fcard.out-next.fast,.fcard.out-prev.fast{animation-duration:.09s}
+.fcard.slide-next.fast,.fcard.slide-prev.fast{animation-duration:.2s}
 .finish-card{animation:softIn .7s cubic-bezier(.22,.61,.36,1) both}
 @keyframes softIn{from{opacity:0;transform:translateX(14px) scale(.995)}to{opacity:1;transform:none}}
 @keyframes softInL{from{opacity:0;transform:translateX(-14px) scale(.995)}to{opacity:1;transform:none}}
