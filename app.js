@@ -531,7 +531,7 @@
   // ---------- Genomgång första gången ----------
   const TOUR = [
     { sel: null, t: "Välkommen till Adhkar", d: "Här gör du dina adhkar på morgonen och kvällen, en du'a i taget. Den här korta genomgången visar hur appen fungerar." },
-    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Vill du ha ad'iya före sömnen kan du slå på en <b>nattflik</b> under Inställningar." },
+    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Vill du ha adhkar före sömnen kan du slå på en <b>nattflik</b> under Inställningar." },
     { sel: ".ftext", t: "Läs och räkna", d: "Här står du'an på arabiska med svensk översättning under. <b>Tryck var som helst på texten</b> för att räkna." },
     { sel: ".counter", t: "Räknaren", d: "Här ser du hur många gånger du har sagt du'an, till exempel <b>1 av 3</b>. Du kan också trycka här för att räkna. När du är klar går appen vidare till nästa du'a av sig själv." },
     { sel: ".markdone", t: "Klar-knappen", d: "Hinner du inte räkna alla gånger, till exempel <b>100 gånger</b>, trycker du på <b>Klar</b>. Då räknas du'an som gjord och du går vidare." },
