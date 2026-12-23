@@ -582,7 +582,7 @@
   // ---------- Genomgång första gången ----------
   const TOUR = [
     { sel: null, t: "Välkommen till Adhkar", d: "Här gör du dina adhkar på morgonen och kvällen, en du'a i taget. Den här korta genomgången visar hur appen fungerar." },
-    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Vill du ha adhkar före sömnen kan du slå på en <b>nattflik</b> under Inställningar." },
+    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Det finns också en <b>nattflik</b> med adhkar före sömnen – mer om den strax." },
     { sel: ".ftext", t: "Läs och räkna", d: "Här står du'an på arabiska med svensk översättning under. <b>Tryck var som helst på texten</b> för att räkna." },
     { sel: ".counter", t: "Räknaren", d: "Här ser du hur många gånger du har sagt du'an, till exempel <b>1 av 3</b>. Du kan också trycka här för att räkna. När du är klar går appen vidare till nästa du'a av sig själv." },
     { sel: ".markdone", t: "Klar-knappen", d: "Hinner du inte räkna alla gånger, till exempel <b>100 gånger</b>, trycker du på <b>Klar</b>. Då räknas du'an som gjord och du går vidare." },
@@ -591,6 +591,7 @@
     { sel: ".fcount", t: "Byt du'a", d: "Använd <b>pilarna</b> eller <b>svep åt sidan</b> för att gå fram och tillbaka mellan ad'iyah." },
     { sel: "#indexBtn", t: "Alla adhkar", d: "Här ser du alla ad'iyah i en lista. Tryck på en för att gå direkt till den." },
     { sel: "#settingsBtn", t: "Inställningar", d: "Just nu är appen i <b>fokusläge</b>: en du'a i taget på hela skärmen. Under inställningar kan du byta till <b>lista</b>. Då ligger alla ad'iyah under varandra och du <b>scrollar</b> neråt som vanligt. Här ändrar du också <b>textstorlek</b> och lägger in <b>påminnelser</b> morgon och kväll." },
+    { sel: "#settingsBtn", night: true, t: "Nattfliken", d: "Vill du läsa adhkar innan du somnar kan du slå på en <b>nattflik</b> under <b>Inställningar → Visa nattflik</b>. Där finns bland annat Ayat al-Kursi, de två sista verserna i al-Baqara, Surat al-Mulk och Profetens ﷺ ad'iyah före sömnen – i helt svart, lugnt för ögonen." },
     { sel: null, demo: "themes", t: "Välj ditt tema", d: "Appen har fyra teman. Morgonen är alltid ljus och beige, och temat bestämmer färgen på kvällen. Du väljer tema under <b>inställningar</b>." },
     { sel: null, t: "Nu är du redo", d: "Må Allah underlätta för dig och acceptera din dhikr. 🤍" }
   ];
@@ -661,6 +662,14 @@
     bub.querySelector(".tic").innerHTML = st.sel ? "" : STAR.replace('class="star8"', 'class="star"');
     bub.querySelector("h3").textContent = st.t;
     const p = bub.querySelector("p"); p.innerHTML = st.d.replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+    if (st.night) {
+      const nb = document.createElement("button");
+      nb.className = "tnight";
+      const lab = () => { nb.textContent = settings.nightTab ? "✓ Nattfliken är på" : "Slå på nattfliken nu"; nb.classList.toggle("on", !!settings.nightTab); };
+      lab();
+      nb.addEventListener("click", (e) => { e.stopPropagation(); settings.nightTab = !settings.nightTab; saveSettings(); applySettings(); lab(); });
+      p.appendChild(document.createElement("br")); p.appendChild(nb);
+    }
     let chips = bub.querySelector(".tchips");
     if (st.demo === "themes") {
       if (!chips) { chips = document.createElement("div"); chips.className = "tchips"; p.after(chips); }
