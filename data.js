@@ -1,6 +1,7 @@
 // Morgon- och kvällsadhkar enligt Hisn al-Muslim (Sa'id al-Qahtani).
 // ar / sv: { s: morgon, m: kväll } – om bara "a" anges gäller samma text båda gångerna.
 // only: "s" = bara morgon, "m" = bara kväll, "n" = bara natten (före sömnen).
+// nextPart: knappen heter "Nästa del" och bläddrar direkt vidare (sura i flera delar).
 // svHidden: översättningen visas bakom knappen "Visa översättning" (för långa Koran-texter).
 // how: kort instruktion som visas ovanför den arabiska texten.
 // audio: lägg ljudfiler i audio/ med namnet <id>-s.mp3 / <id>-m.mp3 (eller <id>.mp3 om samma).
@@ -311,6 +312,7 @@ window.ADHKAR = [
     ar: { a: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ ۝١ ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلٗاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ ۝٢ ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتٖ طِبَاقٗاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتٖۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورٖ ۝٣ ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئٗا وَهُوَ حَسِيرٞ ۝٤ وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومٗا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ ۝٥ وَلِلَّذِينَ كَفَرُواْ بِرَبِّهِمۡ عَذَابُ جَهَنَّمَۖ وَبِئۡسَ ٱلۡمَصِيرُ ۝٦﴾" },
     sv: { a: "1. Upphöjd är han från vilken all välsignelse kommer – han som har herraväldet i sin hand, och han har makt över allt.\n2. Han är den som gav upphov till döden och livet för att pröva er [och uppenbara] vem av er som är bäst i sina gärningar. Han är den Allsmäktige, den ständigt Förlåtande.\n3. Han har skapat sju himlar i skikt – inte minsta brist kan du se i den Nåderikes verk. Lyft blicken: ser du någon spricka?\n4. Se efter igen, gång på gång – din blick kommer att vända tillbaka, kuvad och försvagad.\n5. Vi har smyckat den lägsta himlen med lysande ljus som vi gjort till projektiler mot djävlarna. För dem har vi berett ett straff i den flammande elden.\n6. För de som vägrar tro på sin Herre väntar straffet i helvetet – vilket eländigt slut!\n(Koranen 67:1–6)" },
     svHidden: true,
+    nextPart: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
@@ -322,6 +324,7 @@ window.ADHKAR = [
     ar: { a: "﴿إِذَآ أُلۡقُواْ فِيهَا سَمِعُواْ لَهَا شَهِيقٗا وَهِيَ تَفُورُ ۝٧ تَكَادُ تَمَيَّزُ مِنَ ٱلۡغَيۡظِۖ كُلَّمَآ أُلۡقِيَ فِيهَا فَوۡجٞ سَأَلَهُمۡ خَزَنَتُهَآ أَلَمۡ يَأۡتِكُمۡ نَذِيرٞ ۝٨ قَالُواْ بَلَىٰ قَدۡ جَآءَنَا نَذِيرٞ فَكَذَّبۡنَا وَقُلۡنَا مَا نَزَّلَ ٱللَّهُ مِن شَيۡءٍ إِنۡ أَنتُمۡ إِلَّا فِي ضَلَٰلٖ كَبِيرٖ ۝٩ وَقَالُواْ لَوۡ كُنَّا نَسۡمَعُ أَوۡ نَعۡقِلُ مَا كُنَّا فِيٓ أَصۡحَٰبِ ٱلسَّعِيرِ ۝١٠ فَٱعۡتَرَفُواْ بِذَنۢبِهِمۡ فَسُحۡقٗا لِّأَصۡحَٰبِ ٱلسَّعِيرِ ۝١١ إِنَّ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُم بِٱلۡغَيۡبِ لَهُم مَّغۡفِرَةٞ وَأَجۡرٞ كَبِيرٞ ۝١٢﴾" },
     sv: { a: "7. När de kastas in dit hör de dess rytanden medan det sjuder [av ilska].\n8. Det är nära att slitas sönder av raseri. Varje gång en skara kastas in frågar väktarna: ”Kom det ingen varnare till er?”\n9. De svarar: ”Jo, en varnare kom till oss, men vi kallade honom lögnare och sa: ’Gud har inte uppenbarat något, ni är fullständigt vilse!’”\n10. Och de säger: ”Om vi bara hade lyssnat eller använt vårt förnuft hade vi nu inte hört till den flammande eldens folk!”\n11. Och där medger de sin skuld – så bort då med den flammande eldens folk!\n12. För de som fruktar sin Herre även när ingen [annan människa] ser dem väntar förlåtelse och en storslagen belöning.\n(Koranen 67:7–12)" },
     svHidden: true,
+    nextPart: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
@@ -333,6 +336,7 @@ window.ADHKAR = [
     ar: { a: "﴿وَأَسِرُّواْ قَوۡلَكُمۡ أَوِ ٱجۡهَرُواْ بِهِۦٓۖ إِنَّهُۥ عَلِيمُۢ بِذَاتِ ٱلصُّدُورِ ۝١٣ أَلَا يَعۡلَمُ مَنۡ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلۡخَبِيرُ ۝١٤ هُوَ ٱلَّذِي جَعَلَ لَكُمُ ٱلۡأَرۡضَ ذَلُولٗا فَٱمۡشُواْ فِي مَنَاكِبِهَا وَكُلُواْ مِن رِّزۡقِهِۦۖ وَإِلَيۡهِ ٱلنُّشُورُ ۝١٥ ءَأَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يَخۡسِفَ بِكُمُ ٱلۡأَرۡضَ فَإِذَا هِيَ تَمُورُ ۝١٦ أَمۡ أَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يُرۡسِلَ عَلَيۡكُمۡ حَاصِبٗاۖ فَسَتَعۡلَمُونَ كَيۡفَ نَذِيرِ ۝١٧ وَلَقَدۡ كَذَّبَ ٱلَّذِينَ مِن قَبۡلِهِمۡ فَكَيۡفَ كَانَ نَكِيرِ ۝١٨﴾" },
     sv: { a: "13. Dölj era ord eller säg dem öppet – han vet ändå vad som döljs i människans inre.\n14. Skulle han som har skapat allt inte veta? Han är den Insiktsfulle, den väl Medvetne!\n15. Det är han som har gjort jorden foglig för er, så färdas över dess vidder och ät av hans försörjning; till honom är er slutliga återkomst.\n16. Kan ni vara säkra på att han som är ovanför himlen inte låter jorden sluka er – och genast sätter den i skakning?\n17. Och kan ni vara säkra på att han som är ovanför himlen inte sänder en storm av stenar mot er? Då skulle ni inse allvaret i min varning!\n18. Även de som levde före dem förnekade tron, och hur strängt blev inte mitt fördömande av dem!\n(Koranen 67:13–18)" },
     svHidden: true,
+    nextPart: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },
@@ -344,6 +348,7 @@ window.ADHKAR = [
     ar: { a: "﴿أَوَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ فَوۡقَهُمۡ صَـٰٓفَّـٰتٖ وَيَقۡبِضۡنَۚ مَا يُمۡسِكُهُنَّ إِلَّا ٱلرَّحۡمَٰنُۚ إِنَّهُۥ بِكُلِّ شَيۡءِۭ بَصِيرٌ ۝١٩ أَمَّنۡ هَٰذَا ٱلَّذِي هُوَ جُندٞ لَّكُمۡ يَنصُرُكُم مِّن دُونِ ٱلرَّحۡمَٰنِۚ إِنِ ٱلۡكَٰفِرُونَ إِلَّا فِي غُرُورٍ ۝٢٠ أَمَّنۡ هَٰذَا ٱلَّذِي يَرۡزُقُكُمۡ إِنۡ أَمۡسَكَ رِزۡقَهُۥۚ بَل لَّجُّواْ فِي عُتُوّٖ وَنُفُورٍ ۝٢١ أَفَمَن يَمۡشِي مُكِبًّا عَلَىٰ وَجۡهِهِۦٓ أَهۡدَىٰٓ أَمَّن يَمۡشِي سَوِيًّا عَلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ ۝٢٢ قُلۡ هُوَ ٱلَّذِيٓ أَنشَأَكُمۡ وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَۚ قَلِيلٗا مَّا تَشۡكُرُونَ ۝٢٣ قُلۡ هُوَ ٱلَّذِي ذَرَأَكُمۡ فِي ٱلۡأَرۡضِ وَإِلَيۡهِ تُحۡشَرُونَ ۝٢٤﴾" },
     sv: { a: "19. Har de inte sett fåglarna ovanför sig, hur de breder ut sina vingar och drar in dem? Ingen annan än den Nåderike håller dem uppe; han har förvisso full insikt i allting.\n20. Vem är den [som skulle kunna vara som en] krigshär för er, som kan skydda er mot den Nåderikes [straff]? Nej, de otrogna är bedragna [av sina egna föreställningar].\n21. Vem kan försörja er om han håller tillbaka sin försörjning? Ändå framhärdar de i sitt trotsiga högmod och motstånd [mot sanningen]!\n22. Är den som hasar fram med ansiktet mot marken bättre ledd än den som går stadigt upprätt på en rak väg?\n23. Säg: ”Det är han som har skapat er och gett er hörsel, syn och ett hjärta, men ni visar nästan ingen tacksamhet!”\n24. Säg: ”Det är han som har låtit er spridas ut på jorden, och till honom ska ni samlas åter.”\n(Koranen 67:19–24)" },
     svHidden: true,
+    nextPart: true,
     fadl: "Profeten ﷺ sa: En sura i Koranen med trettio verser bad för en man tills han blev förlåten – Tabaraka alladhi biyadihi al-mulk. Profeten ﷺ brukade inte sova förrän han hade läst den.",
     source: "at-Tirmidhi 2891 och 2892, Abu Dawud 1400. Svensk översättning av suran: Rowad-översättningen, QuranEnc.com, version 1.0.2."
   },

@@ -197,7 +197,12 @@
     rw.addEventListener("click", () => toggleSheet(sheet.hidden));
     el.querySelector(".counter").addEventListener("click", () => tap(el, x));
     el.querySelector(".play").addEventListener("click", () => play(el, x));
-    md.addEventListener("click", () => markDone(el, x));
+    if (x.nextPart) {
+      md.classList.add("nextpart");
+      md.innerHTML = '<span>Nästa del</span>' + ICON.next;
+      md.setAttribute("aria-label", "Nästa del");
+      md.addEventListener("click", () => nextPart(el, x));
+    } else md.addEventListener("click", () => markDone(el, x));
     const prev = el.querySelector("#fPrev"), next = el.querySelector("#fNext");
     prev.disabled = focusIdx === 0;
     next.disabled = focusIdx === all.length - 1;
@@ -236,7 +241,7 @@
 
   // Mjuk övergång: nuvarande du'a tonar ut innan nästa tonar in
   let moving = false;
-  function go(d, target) {
+  function go(d, target, fast) {
     const n = items().length;
     const next = target === undefined ? focusIdx + d : target;
     if (next < 0 || next >= n || next === focusIdx || moving) return;
@@ -245,7 +250,7 @@
     if (!cur || reduce) { focusIdx = next; renderFocus(d > 0 ? "next" : "prev"); return; }
     moving = true;
     cur.classList.add(d > 0 ? "out-next" : "out-prev");
-    setTimeout(() => { focusIdx = next; renderFocus(d > 0 ? "next" : "prev"); moving = false; }, 260);
+    setTimeout(() => { focusIdx = next; renderFocus(d > 0 ? "next" : "prev"); moving = false; }, fast ? 140 : 260);
   }
 
   function card(x, n) {
@@ -339,6 +344,17 @@
     cb.classList.remove("cpulse"); void cb.offsetWidth; cb.classList.add("cpulse");
   }
 
+  // "Nästa del" i en sura som är uppdelad: räkna delen som läst och bläddra direkt vidare
+  function nextPart(el, x) {
+    if ((progress[x.id] || 0) < x.count) {
+      progress[x.id] = x.count;
+      store.set(progKey(), progress);
+      buzz(35);
+      updateProgress(true);
+    }
+    go(1, undefined, true);
+  }
+
   // Godkänn en dhikr utan att räkna alla tryck
   function markDone(el, x) {
     if ((progress[x.id] || 0) >= x.count) return; // redan klar
@@ -364,7 +380,7 @@
     if (settings.mode === "focus") {
       const left = items().some((y) => (progress[y.id] || 0) < y.count);
       if (!left) {
-        setTimeout(() => { const c = list.querySelector(".fcard"); if (c) c.classList.add("out-next"); setTimeout(showFinishFocus, 300); }, 1000);
+        setTimeout(() => { const c = list.querySelector(".fcard"); if (c) c.classList.add("out-next"); setTimeout(showFinishFocus, 300); }, 500);
         return;
       }
       // gå till nästa som inte är klar (framåt, annars från början)
@@ -374,7 +390,7 @@
         let n = all.findIndex((y, i) => i > focusIdx && (progress[y.id] || 0) < y.count);
         if (n === -1) n = all.findIndex((y) => (progress[y.id] || 0) < y.count);
         if (n !== -1) go(n > focusIdx ? 1 : -1, n);
-      }, 1000);
+      }, 500);
       return;
     }
     // Gå vidare till nästa som inte är klar
@@ -509,7 +525,7 @@
   // ---------- Genomgång första gången ----------
   const TOUR = [
     { sel: null, t: "Välkommen till Adhkar", d: "Här gör du dina adhkar på morgonen och kvällen, en du'a i taget. Den här korta genomgången visar hur appen fungerar." },
-    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Vill du ha du'orna före sömnen kan du slå på en <b>nattflik</b> under Inställningar." },
+    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Vill du ha ad'iya före sömnen kan du slå på en <b>nattflik</b> under Inställningar." },
     { sel: ".ftext", t: "Läs och räkna", d: "Här står du'an på arabiska med svensk översättning under. <b>Tryck var som helst på texten</b> för att räkna." },
     { sel: ".counter", t: "Räknaren", d: "Här ser du hur många gånger du har sagt du'an, till exempel <b>1 av 3</b>. Du kan också trycka här för att räkna. När du är klar går appen vidare till nästa du'a av sig själv." },
     { sel: ".markdone", t: "Klar-knappen", d: "Hinner du inte räkna alla gånger, till exempel <b>100 gånger</b>, trycker du på <b>Klar</b>. Då räknas du'an som gjord och du går vidare." },
