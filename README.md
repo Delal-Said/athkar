@@ -38,3 +38,6 @@ En valbar nattflik (Inställningar → Visa nattflik) med adhkar före sömnen e
 - Recitation av al-Baqara och al-Mulk: Saad al-Ghamdi via semarketir/quranjson (MIT), se audio/LICENSE-quranjson.txt.
 - Arabisk Koran-text (uthmani): QuranEnc.com via npm-paketet quran-json (CC BY-SA 4.0).
 - Nattens ljud laddas ner för offlinebruk först när nattfliken slås på.
+
+
+**Appen:** https://athkar-app.github.io/athkar/
