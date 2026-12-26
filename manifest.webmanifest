@@ -1,7 +1,7 @@
 {
-  "name": "Adhkar – Morgon & Kväll",
-  "short_name": "Adhkar",
-  "description": "Adhkar al-Sabah och Adhkar al-Masa med svensk översättning, ljud och räknare.",
+  "name": "Athkar – Morgon & Kväll",
+  "short_name": "Athkar",
+  "description": "Athkar al-Sabah och Athkar al-Masa med svensk översättning, ljud och räknare.",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

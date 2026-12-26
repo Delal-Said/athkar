@@ -516,7 +516,7 @@
     const news = F.news.filter((n) => (progress[n.id] || 0) >= 1);
     box.innerHTML = `
       <div class="fin-star">${STAR}</div>
-      <p class="fin-kicker">${session === "s" ? "Morgonens adhkar är klara" : session === "n" ? "Nattens adhkar är klara" : "Kvällens adhkar är klara"}</p>
+      <p class="fin-kicker">${session === "s" ? "Morgonens athkar är klara" : session === "n" ? "Nattens athkar är klara" : "Kvällens athkar är klara"}</p>
       <h2 class="fin-title"></h2>
       <p class="fin-ar" lang="ar"></p>
       <p class="fin-sv"></p>
@@ -525,7 +525,7 @@
       <ul class="fin-news"></ul>
       <div class="fin-verse"><p class="ar2" lang="ar"></p><p class="sv2"></p></div>
       <p class="fin-close"></p>
-      <div class="fin-btns"><button class="ghost" data-act="review">Visa adhkar igen</button></div>`;
+      <div class="fin-btns"><button class="ghost" data-act="review">Visa athkar igen</button></div>`;
     box.querySelector(".fin-title").textContent = F.title;
     box.querySelector(".fin-ar").textContent = F.ar;
     box.querySelector(".fin-sv").textContent = F.sv;
@@ -552,11 +552,11 @@
   }
 
 
-  // ---------- Innehållsförteckning: alla adhkar, tryck för att gå direkt ----------
+  // ---------- Innehållsförteckning: alla athkar, tryck för att gå direkt ----------
   const idxDlg = $("#indexDlg");
   function openIndex() {
     const all = items();
-    $("#indexTitle").textContent = session === "s" ? "Morgonens adhkar" : session === "n" ? "Nattens adhkar" : "Kvällens adhkar";
+    $("#indexTitle").textContent = session === "s" ? "Morgonens athkar" : session === "n" ? "Nattens athkar" : "Kvällens athkar";
     const done = all.filter((y) => (progress[y.id] || 0) >= y.count).length;
     $("#indexSub").textContent = done + " av " + all.length + " klara · tryck för att gå direkt till en du'a";
     const ol = $("#indexList");
@@ -598,17 +598,17 @@
 
   // ---------- Genomgång första gången ----------
   const TOUR = [
-    { sel: null, t: "Välkommen till Adhkar", d: "Här gör du dina adhkar på morgonen och kvällen, en du'a i taget. Den här korta genomgången visar hur appen fungerar." },
-    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Det finns också en <b>nattflik</b> med adhkar före sömnen – mer om den strax." },
+    { sel: null, t: "Välkommen till Athkar", d: "Här gör du dina athkar på morgonen och kvällen, en du'a i taget. Den här korta genomgången visar hur appen fungerar." },
+    { sel: ".tabs", t: "Morgon och kväll", d: "Välj <b>Morgon</b> eller <b>Kväll</b>. Appen väljer rätt själv efter tiden på dygnet. Det finns också en <b>nattflik</b> med athkar före sömnen – mer om den strax." },
     { sel: ".ftext", t: "Läs och räkna", d: "Här står du'an på arabiska med svensk översättning under. <b>Tryck var som helst på texten</b> för att räkna." },
     { sel: ".counter", t: "Räknaren", d: "Här ser du hur många gånger du har sagt du'an, till exempel <b>1 av 3</b>. Du kan också trycka här för att räkna. När du är klar går appen vidare till nästa du'a av sig själv." },
     { sel: ".markdone", t: "Klar-knappen", d: "Hinner du inte räkna alla gånger, till exempel <b>100 gånger</b>, trycker du på <b>Klar</b>. Då räknas du'an som gjord och du går vidare." },
     { sel: ".play", t: "Lyssna", d: "Tryck på <b>Lyssna</b> för att höra du'an uppläst – bra om du inte kan läsa arabiska eller vill lära dig uttalet." },
     { sel: ".reward", t: "Belöning och kunskap", d: "Tryck på <b>Belöning</b> för att läsa vad Profeten ﷺ sa om du'an och vilken belöning den ger, med källa." },
     { sel: ".fcount", t: "Byt du'a", d: "Använd <b>pilarna</b> eller <b>svep åt sidan</b> för att gå fram och tillbaka mellan ad'iyah." },
-    { sel: "#indexBtn", t: "Alla adhkar", d: "Här ser du alla ad'iyah i en lista. Tryck på en för att gå direkt till den." },
+    { sel: "#indexBtn", t: "Alla athkar", d: "Här ser du alla ad'iyah i en lista. Tryck på en för att gå direkt till den." },
     { sel: "#settingsBtn", t: "Inställningar", d: "Just nu är appen i <b>fokusläge</b>: en du'a i taget på hela skärmen. Under inställningar kan du byta till <b>lista</b>. Då ligger alla ad'iyah under varandra och du <b>scrollar</b> neråt som vanligt. Här ändrar du också <b>textstorlek</b>, tema och om översättningen ska visas." },
-    { sel: "#settingsBtn", night: true, t: "Nattfliken", d: "Vill du läsa adhkar innan du somnar kan du slå på en <b>nattflik</b> under <b>Inställningar → Visa nattflik</b>. Där finns bland annat Ayat al-Kursi, de två sista verserna i al-Baqara, Surat al-Mulk och Profetens ﷺ ad'iyah före sömnen – i helt svart, lugnt för ögonen." },
+    { sel: "#settingsBtn", night: true, t: "Nattfliken", d: "Vill du läsa athkar innan du somnar kan du slå på en <b>nattflik</b> under <b>Inställningar → Visa nattflik</b>. Där finns bland annat Ayat al-Kursi, de två sista verserna i al-Baqara, Surat al-Mulk och Profetens ﷺ ad'iyah före sömnen – i helt svart, lugnt för ögonen." },
     { sel: null, demo: "themes", t: "Välj ditt tema", d: "Appen har fyra teman. Morgonen är alltid ljus och beige, och temat bestämmer färgen på kvällen. Du väljer tema under <b>inställningar</b>." },
     { sel: null, t: "Nu är du redo", d: "Må Allah underlätta för dig och acceptera din dhikr. 🤍" }
   ];

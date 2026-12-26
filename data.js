@@ -1,4 +1,4 @@
-// Morgon- och kvällsadhkar enligt Hisn al-Muslim (Sa'id al-Qahtani).
+// Morgon- och kvällsathkar enligt Hisn al-Muslim (Sa'id al-Qahtani).
 // ar / sv: { s: morgon, m: kväll } – om bara "a" anges gäller samma text båda gångerna.
 // only: "s" = bara morgon, "m" = bara kväll, "n" = bara natten (före sömnen).
 // scroll: långa Koran-texter visas vers för vers i ett scrollbart kort, översättningen bakom en knapp.

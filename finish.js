@@ -1,4 +1,4 @@
-// Avslutning när alla adhkar är gjorda: en du'a till läsaren och glada budskap.
+// Avslutning när alla athkar är gjorda: en du'a till läsaren och glada budskap.
 // "id" visar budskapet bara om den dhikren är gjord.
 window.FINISH = {
   s: {

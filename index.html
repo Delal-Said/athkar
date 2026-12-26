@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adhkar – Morgon & Kväll</title>
-<meta name="claude:search" content="En mobilapp för morgon- och kvällsadhkar (Adhkar al-Sabah och Adhkar al-Masa) med arabisk text och lättläst svensk översättning. Man trycker på en räknare för varje dhikr, lyssnar på texten och öppnar en ruta om belöningen med hadithkälla. Ljust tema på morgonen och mörkt på kvällen, liknar en tasbih- eller dhikr-app.">
+<title>Athkar – Morgon & Kväll</title>
+<meta name="claude:search" content="En mobilapp för morgon- och kvällsathkar (Athkar al-Sabah och Athkar al-Masa) med arabisk text och lättläst svensk översättning. Man trycker på en räknare för varje dhikr, lyssnar på texten och öppnar en ruta om belöningen med hadithkälla. Ljust tema på morgonen och mörkt på kvällen, liknar en tasbih- eller dhikr-app.">
 
-<meta name="description" content="Adhkar al-Sabah och Adhkar al-Masa med svensk översättning, ljud, räknare och belöning.">
+<meta name="description" content="Athkar al-Sabah och Athkar al-Masa med svensk översättning, ljud, räknare och belöning.">
 <meta name="theme-color" content="#e6dac4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Adhkar">
+<meta name="apple-mobile-web-app-title" content="Athkar">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -527,9 +527,9 @@ body.night .dhead{background:#1a1712}
 <body>
 <header>
   <div class="top">
-    <div class="brand"><span class="arb">أذكار</span><span>Adhkar</span></div>
+    <div class="brand"><span class="arb">أذكار</span><span>Athkar</span></div>
     <div class="tools">
-      <button class="iconbtn" id="indexBtn" aria-label="Alla adhkar">
+      <button class="iconbtn" id="indexBtn" aria-label="Alla athkar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
       </button>
       <button class="iconbtn" id="resetBtn" aria-label="Börja om">
@@ -568,7 +568,7 @@ body.night .dhead{background:#1a1712}
     <button class="iconbtn close" id="closeIndex" aria-label="Stäng">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <h2 id="indexTitle">Alla adhkar</h2>
+    <h2 id="indexTitle">Alla athkar</h2>
     <p class="note" id="indexSub"></p>
     <ol class="idx" id="indexList"></ol>
   </div>
@@ -584,14 +584,14 @@ body.night .dhead{background:#1a1712}
     </div>
 
     <h3>Visning</h3>
-    <div class="row"><span>Hur vill du se adhkar?</span>
+    <div class="row"><span>Hur vill du se athkar?</span>
       <div class="seg" id="modeSeg">
         <button data-mode="focus" aria-pressed="true">Fokus</button>
         <button data-mode="list" aria-pressed="false">Lista</button>
       </div>
     </div>
-    <p class="note"><b>Fokus</b> (standard): en du'a i taget – tryck på texten eller räknaren, appen går vidare själv när du är klar. Svep eller använd pilarna för att byta. <b>Lista:</b> alla adhkar under varandra.</p>
-    <div class="row"><label for="nightTab">Visa nattflik<small class="sub">Adhkar före sömnen</small></label><input type="checkbox" class="switch" id="nightTab"></div>
+    <p class="note"><b>Fokus</b> (standard): en du'a i taget – tryck på texten eller räknaren, appen går vidare själv när du är klar. Svep eller använd pilarna för att byta. <b>Lista:</b> alla athkar under varandra.</p>
+    <div class="row"><label for="nightTab">Visa nattflik<small class="sub">Athkar före sömnen</small></label><input type="checkbox" class="switch" id="nightTab"></div>
 
     <h3>Tema</h3>
     <div class="themes" id="themeSeg">
