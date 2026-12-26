@@ -103,7 +103,7 @@ body.focus-mode #list{flex:1;min-height:0;display:flex}
 .fcard .sv{font-size:calc(var(--sv-size) * min(var(--k),1.05));line-height:1.5;text-align:center;padding:10px 20px 0}
 .fcard .sv::before{left:50%;margin-left:-18px;top:0}
 .fcard .anote{margin:10px 16px 0;font-size:calc(.85rem * min(var(--k),1));text-align:left}
-.sheet{position:absolute;inset:6px 10px;background:var(--soft);border-radius:16px;padding:16px 18px;overflow:auto;cursor:default;animation:fade .2s;box-shadow:var(--shadow)}
+.sheet{position:absolute;inset:6px 10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--soft);border-radius:16px;padding:16px 18px;overflow:auto;cursor:default;animation:fade .2s;box-shadow:var(--shadow)}
 .sheet[hidden]{display:none}
 .sheet h4{margin:0 0 8px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 .sheet p{margin:0 0 10px;font-size:1rem;line-height:1.6}
@@ -517,6 +517,8 @@ body.night .dlg .seg,body.night .dlg .themes button{background:#221e17}
 .dhead .close{position:static;float:none}
 body.night .dhead{background:#1a1712}
 .vhead.basmala .ar{text-align:center!important;text-align-last:center}
+/* Krysset på Belöning och Översättning följer med när man scrollar i texten */
+.sheet .sclose,.sheet .tclose{position:sticky;top:-8px;z-index:2;background:color-mix(in srgb,var(--soft) 80%,var(--card));border-radius:50%}
 @media (min-width:600px){:root{--ar-size:2rem}}
 @supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

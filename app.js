@@ -235,7 +235,8 @@
     const trs = el.querySelector(".trsheet");
     // I scroll-kort ligger sidorna i den scrollande ytan: lås scrollen och lägg sidan där man är
     const ftx = el.querySelector(".ftext");
-    const pin = (open) => { if (!ftx.classList.contains("scroll")) return; [sheet, trs].forEach((s) => { s.style.top = (ftx.scrollTop + 6) + "px"; s.style.bottom = (6 - ftx.scrollTop) + "px"; }); ftx.style.overflowY = open ? "hidden" : ""; ftx.classList.toggle("locked", open); };
+    const pin = (open) => { if (!ftx.classList.contains("scroll")) return; const dk = parseFloat(getComputedStyle(el).getPropertyValue("--dock")) || 0; // panelen längst ner ligger över kortet – sidan ska sluta ovanför den
+      [sheet, trs].forEach((s) => { s.style.top = (ftx.scrollTop + 6) + "px"; s.style.bottom = (6 + dk - ftx.scrollTop) + "px"; }); ftx.style.overflowY = open ? "hidden" : ""; ftx.classList.toggle("locked", open); };
     const toggleSheet = (open) => { pin(open); sheet.hidden = !open; rw.setAttribute("aria-expanded", open); rw.classList.toggle("on", open); if (open) trs.hidden = true; };
     el._pin = pin;
     // Långa Koran-texter: översättningen bakom en knapp, på en egen sida som Belöning
