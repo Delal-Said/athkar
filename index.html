@@ -17,9 +17,10 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Rubriker: Marcellus (jämn höjd på bokstäverna). Kursiv text använder fortfarande Cormorant kursiv. */
+@font-face{font-family:"Cormorant";src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:"Amiri";src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Amiri";src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -519,6 +520,7 @@ body.night .dhead{background:#1a1712}
 .vhead.basmala .ar{text-align:center!important;text-align-last:center}
 /* Krysset på Belöning och Översättning följer med när man scrollar i texten */
 .sheet .sclose,.sheet .tclose{position:sticky;top:-8px;z-index:2;background:color-mix(in srgb,var(--soft) 80%,var(--card));border-radius:50%}
+body{font-synthesis:none}
 @media (min-width:600px){:root{--ar-size:2rem}}
 @supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
