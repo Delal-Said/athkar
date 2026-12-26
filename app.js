@@ -14,7 +14,7 @@
   const audioNote = (id) => (NOTES[session] && NOTES[session][id]) || (NOTES.all && NOTES.all[id]) || "";
 
   // ---------- Inställningar ----------
-  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, nightTab: false, size: "m", vibrate: true }, store.get("settings", {}));
+  const settings = Object.assign({ theme: "classic", mode: "focus", showSrc: false, showSv: true, nightTab: false, size: "m", sizeList: "s", vibrate: true }, store.get("settings", {}));
   const saveSettings = () => store.set("settings", settings);
   if (!settings.v4) { // källan är dold från början; man kan slå på den i inställningarna
     settings.showSrc = false;
@@ -34,20 +34,23 @@
     const files = [...new Set(window.ADHKAR.filter((x) => x.only === "n").map((x) => window.AUDIO && window.AUDIO[x.id]).filter((f) => typeof f === "string"))];
     caches.open("adhkar-night-1").then((c) => Promise.all(files.map((f) => c.match("audio/" + f).then((hit) => hit || c.add("audio/" + f))))).catch(() => {});
   }
+  const curSize = () => (settings.mode === "list" ? settings.sizeList || "s" : settings.size);
   const SIZES = { s: ["1.5rem", ".95rem"], m: ["1.85rem", "1.02rem"], l: ["2.3rem", "1.15rem"] };
   function applySettings() {
     document.body.classList.toggle("hide-sv", !settings.showSv);
     document.body.classList.toggle("hide-src", !settings.showSrc);
     $("#showSrc").checked = settings.showSrc;
-    document.documentElement.style.setProperty("--ar-size", SIZES[settings.size][0]);
-    document.documentElement.style.setProperty("--sv-size", SIZES[settings.size][1]);
+    // Textstorleken sparas för fokus och lista var för sig. Listan börjar på minsta.
+    const sz = curSize();
+    document.documentElement.style.setProperty("--ar-size", SIZES[sz][0]);
+    document.documentElement.style.setProperty("--sv-size", SIZES[sz][1]);
     $("#showSv").checked = settings.showSv;
     $("#nightTab").checked = settings.nightTab;
     $("#tab-n").hidden = !settings.nightTab;
     $(".tabs").classList.toggle("three", !!settings.nightTab);
     if (settings.nightTab) cacheNight();
     $("#vibrate").checked = settings.vibrate;
-    document.querySelectorAll("#sizeSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === settings.size));
+    document.querySelectorAll("#sizeSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === curSize()));
     document.querySelectorAll("#themeSeg button").forEach((b) => b.addEventListener("click", () => { settings.theme = b.dataset.theme; saveSettings(); applySettings(); layoutFocus(); }));
   document.querySelectorAll("#modeSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === settings.mode));
     document.body.classList.toggle("focus-mode", settings.mode === "focus");
@@ -174,15 +177,18 @@
       const ft = el.querySelector(".ftext"), fit = el.querySelector(".fit");
       ft.classList.add("scroll"); ft.removeAttribute("role"); ft.setAttribute("aria-label", "Texten, scrolla för att läsa");
       const AR = (n) => String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+      // Små pausmärken (waqf) tas bort i visningen – de såg ut som lösa bokstäver i det här typsnittet
+      const clean = (t) => t.replace(/[\u06D6-\u06DC\u06DE]/g, "").replace(/\s{2,}/g, " ").trim();
       let html = "";
       if (x.scroll.head) html += '<div class="vhead"><p class="ar" lang="ar"></p><p class="sv"></p></div>';
       x.scroll.verses.forEach(() => { html += '<div class="vv"><p class="ar" lang="ar"></p></div>'; });
       html += '<p class="vref"></p>';
       fit.innerHTML = html;
-      if (x.scroll.head) { fit.querySelector(".vhead .ar").textContent = x.scroll.head[0]; fit.querySelector(".vhead .sv").remove(); }
+      if (x.scroll.head) { fit.querySelector(".vhead .ar").textContent = clean(x.scroll.head[0]); fit.querySelector(".vhead").classList.add("basmala"); // inledningen (basmala eller a'udhu billah) i mitten
+        fit.querySelector(".vhead .sv").remove(); }
       fit.querySelectorAll(".vv").forEach((v, i) => {
         const [ar, n] = x.scroll.verses[i];
-        v.querySelector(".ar").textContent = ar + "\u00a0۝" + AR(n);
+        v.querySelector(".ar").textContent = clean(ar) + "\u00a0۝" + AR(n);
       });
       fit.querySelector(".vref").textContent = "(" + x.scroll.ref + ")";
       // Översättningen ligger separat, bakom knappen – vers för vers med nummer
@@ -214,7 +220,7 @@
         lastTop = top;
         idle = setTimeout(() => el.classList.remove("scrolling"), 1000);
       }, { passive: true });
-      if (x.scroll.verses.length > 1 || x.id.includes("kursi")) { const hint = document.createElement("span"); hint.className = "shint"; hint.textContent = "Scrolla ↓"; ft.appendChild(hint); ft.addEventListener("scroll", () => { hint.style.opacity = ft.scrollTop > 20 ? 0 : 1; }); }
+      if (x.scroll.verses.length > 1 || x.id.includes("kursi")) { const hint = document.createElement("span"); hint.className = "shint"; hint.textContent = "Scrolla ↓"; ft.appendChild(hint); ft.addEventListener("scroll", () => { hint.style.opacity = ft.scrollTop > 20 ? 0 : 1; }); requestAnimationFrame(() => requestAnimationFrame(() => { if (ft.scrollHeight - ft.clientHeight < 40) hint.remove(); })); }
     }
     const an = audioNote(x.id);
     if (an) { const p = el.querySelector(".anote"); p.textContent = "🔊 " + an; p.hidden = false; }
@@ -351,9 +357,15 @@
     if (done) el.querySelector(".markdone").classList.add("confirmed");
 
     el.querySelector(".counter").addEventListener("click", () => tap(el, x));
+    // Tryck var som helst på du'ans text för att räkna, som i fokusläget
+    el.querySelector(".body").addEventListener("click", (e) => {
+      if (e.target.closest("button, .fadl, .lcount, .frow, a")) return;
+      tap(el, x, true);
+      el.classList.remove("tapfx"); void el.offsetWidth; el.classList.add("tapfx");
+    });
     const md = el.querySelector(".markdone");
     md.addEventListener("click", () => markDone(el, x));
-    el.querySelector(".chead").addEventListener("click", () => { if (el.classList.contains("done")) el.classList.toggle("peek"); });
+    
     el.querySelector(".reward").addEventListener("click", (e) => {
       const f = el.querySelector(".fadl");
       const open = f.classList.toggle("open");
@@ -375,6 +387,9 @@
   function setCounter(el, x) {
     const c = progress[x.id] || 0;
     const b = el.querySelector(".counter");
+    // Listläget: räkningen syns också uppe vid rubriken, så att man ser den fast räknaren är utanför bild
+    const bg = !el.classList.contains("fcard") && el.querySelector(".chead .badge");
+    if (bg) { bg.textContent = c >= x.count ? "✓ klar" : c > 0 ? Math.min(c, x.count) + " av " + x.count : (x.count === 1 ? "1 gång" : x.count + " gånger"); bg.classList.toggle("live", c > 0 && c < x.count); }
     b.style.setProperty("--p", Math.min(100, 100 * c / x.count) + "%");
     if (b.classList.contains("soft")) {
       b.style.setProperty("--pp", Math.min(1, c / x.count));
@@ -453,8 +468,7 @@
       return;
     }
     // Gå vidare till nästa som inte är klar
-    const next = items().find((y) => (progress[y.id] || 0) < y.count);
-    if (next) setTimeout(() => document.getElementById("c-" + next.id).scrollIntoView({ behavior: "smooth", block: "start" }), 350);
+    // Listläget: du'an ligger kvar öppen och sidan hoppar inte – man scrollar vidare själv
   }
 
   function tap(el, x, fromText) {
@@ -814,7 +828,7 @@
   $("#vibrate").addEventListener("change", (e) => { settings.vibrate = e.target.checked; saveSettings(); if (e.target.checked) buzz(60); });
   if (!canVibrate) { const r = $("#vibrate").closest(".row"); if (r) r.hidden = true; }
 
-  document.querySelectorAll("#sizeSeg button").forEach((b) => b.addEventListener("click", () => { settings.size = b.dataset.size; saveSettings(); applySettings(); }));
+  document.querySelectorAll("#sizeSeg button").forEach((b) => b.addEventListener("click", () => { if (settings.mode === "list") settings.sizeList = b.dataset.size; else settings.size = b.dataset.size; saveSettings(); applySettings(); }));
   document.querySelectorAll("#modeSeg button").forEach((b) => b.addEventListener("click", () => { settings.mode = b.dataset.mode; saveSettings(); applySettings(); render(); window.scrollTo({ top: 0 }); }));
   // Piltangenter i fokusläge (dator)
   document.addEventListener("keydown", (e) => {

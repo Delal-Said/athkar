@@ -442,8 +442,10 @@ body.night.night.evening{--bg:#000;--card:#080808;--soft:#111;--line:#1e1c18;--i
 body.night{background:#000}
 body.night .counter.soft{background:#0b0a08}
 #tab-n[hidden]{display:none}
-.tabs.three .tab{flex:1 1 auto;gap:4px;padding:6px;font-size:.98rem}
+.tabs.three .tab{flex:1 1 0;min-width:0;gap:4px;padding:6px 4px;font-size:.98rem;white-space:nowrap}
 .tabs.three .tab svg{width:16px;height:16px;flex:none}
+/* Tre flikar bredvid knapparna i fokusläget: ikonerna tas bort på smala telefoner så att texten får plats i ramen */
+@media (max-width:480px){body.focus-mode .tabs.three .tab svg{display:none}}
 .tabs.three #tab-n svg{width:18px;height:18px}
 label .sub{display:block;font-size:.82em;opacity:.65;font-weight:400}
 .how{font-family:"Cormorant",serif;font-style:italic;font-size:calc(var(--sv-size) * 1.05);line-height:1.35;color:var(--muted);text-align:center;margin:0 0 .5em}
@@ -463,7 +465,9 @@ body.evening .trbtn{color:var(--gold-hi)}
 .ftext.scroll .fit{margin:0;padding:4px 0 40px}
 .vhead{text-align:center;padding:6px 16px 4px}
 .vhead .ar,.vv .ar{font-size:calc(var(--ar-size) * 1.02)!important;line-height:1.95!important;margin:0;text-align:right!important;text-align-last:right;direction:rtl}
-.vhead .ar{text-align:center!important;text-align-last:center}
+.vhead{text-align:right}
+.vhead .ar{text-align:right!important;text-align-last:right;padding:0 18px}
+.ftext.scroll .vhead{padding:6px 18px 4px}
 .ftext.scroll .fit{text-align:right}
 .vv{padding:6px 18px 8px}
 
@@ -490,6 +494,29 @@ body.evening .shint{color:var(--gold-hi)}
 .card .lrow{padding:14px 16px 0}
 .card .lcount{display:flex;padding:10px 16px 16px}
 .card .lcount .counter.soft{flex:1;margin:0}
+/* Listläge: klara ad'iya stannar öppna, tryck på texten räknar */
+.card:not(.fcard) .how{padding:0 22px;margin:14px 0 4px;overflow-wrap:anywhere}
+.card.done:not(.fcard):not(.peek)>.chead{padding-top:30px;padding-bottom:0}
+.card.done:not(.fcard) .counter.soft{color:var(--ink);box-shadow:none;background:linear-gradient(180deg,color-mix(in srgb,var(--gold-hi) 26%,var(--card)),color-mix(in srgb,var(--gold) 14%,var(--card)))}
+.card.done:not(.fcard):not(.peek) .body{display:block}
+.card.done:not(.fcard):not(.peek) .badge::after{content:none}
+.card.done:not(.fcard):not(.peek)::after{display:block}
+.card.done:not(.fcard) .chead{cursor:default}
+.card:not(.fcard) .body .ar,.card:not(.fcard) .body .sv,.card:not(.fcard) .body .how{cursor:pointer;-webkit-user-select:none;user-select:none}
+.card:not(.fcard).tapfx .body .ar{animation:tapFx .35s ease-out}
+@keyframes tapFx{0%{opacity:.6}100%{opacity:1}}
+.chead .badge.live{background:color-mix(in srgb,var(--gold) 18%,transparent);border-color:var(--gold);color:var(--ink);font-variant-numeric:tabular-nums}
+/* Inställningar tydligare i nattläget, krysset alltid synligt */
+dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.evening dialog{border:1px solid var(--frame);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 70px rgba(0,0,0,.7)}
+body.night dialog{background:#1a1712;border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+body.night dialog::backdrop{background:rgba(0,0,0,.75)}
+body.night .dlg .seg,body.night .dlg .themes button{background:#221e17}
+.dhead{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;justify-content:space-between;margin:-18px -20px 0;padding:16px 20px 10px;background:var(--card);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.dhead h2{margin:0}
+.dhead .close{position:static;float:none}
+body.night .dhead{background:#1a1712}
+.vhead.basmala .ar{text-align:center!important;text-align-last:center}
 @media (min-width:600px){:root{--ar-size:2rem}}
 @supports not (background:color-mix(in srgb,red,blue)){header{background:var(--bg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -547,10 +574,12 @@ body.evening .shint{color:var(--gold-hi)}
 
 <dialog id="settings">
   <div class="dlg">
-    <button class="iconbtn close" id="closeSettings" aria-label="Stäng">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <h2>Inställningar</h2>
+    <div class="dhead">
+      <h2>Inställningar</h2>
+      <button class="iconbtn close" id="closeSettings" aria-label="Stäng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
 
     <h3>Visning</h3>
     <div class="row"><span>Hur vill du se adhkar?</span>
@@ -559,8 +588,8 @@ body.evening .shint{color:var(--gold-hi)}
         <button data-mode="list" aria-pressed="false">Lista</button>
       </div>
     </div>
-    <div class="row"><label for="nightTab">Visa nattflik<small class="sub">Adhkar före sömnen</small></label><input type="checkbox" class="switch" id="nightTab"></div>
     <p class="note"><b>Fokus</b> (standard): en du'a i taget – tryck på texten eller räknaren, appen går vidare själv när du är klar. Svep eller använd pilarna för att byta. <b>Lista:</b> alla adhkar under varandra.</p>
+    <div class="row"><label for="nightTab">Visa nattflik<small class="sub">Adhkar före sömnen</small></label><input type="checkbox" class="switch" id="nightTab"></div>
 
     <h3>Tema</h3>
     <div class="themes" id="themeSeg">
