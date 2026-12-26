@@ -317,7 +317,7 @@
       <p class="ar" lang="ar"></p>
       <p class="sv"></p>
       <p class="srcline"></p>
-      <div class="actions">
+      <div class="frow lrow">
         <button class="pill play" aria-label="Lyssna">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Lyssna</span>
         </button>
@@ -325,9 +325,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.8 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Belöning</span>
         </button>
         <button class="pill markdone" aria-label="Markera som klar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Markera klar</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Klar</span>
         </button>
-        <button class="counter" aria-label="Räkna"><b></b><span>tryck för att räkna</span></button>
+      </div>
+      <div class="lcount">
+        <button class="counter soft" aria-label="Räkna">
+          <i class="fill" aria-hidden="true"></i>
+          <span class="txt"><b></b><span></span></span>
+          <i class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+        </button>
       </div>
       <p class="anote" hidden></p>
       <div class="fadl"><h4>Belöning & kunskap</h4><p class="ft"></p><p class="src"></p></div>
@@ -342,11 +348,11 @@
     const an = audioNote(x.id);
     if (an) { const p = el.querySelector(".anote"); p.textContent = "🔊 " + an; p.hidden = false; }
     setCounter(el, x);
-    if (done) { const m = el.querySelector(".markdone"); if (m) m.hidden = true; }
+    if (done) el.querySelector(".markdone").classList.add("confirmed");
 
     el.querySelector(".counter").addEventListener("click", () => tap(el, x));
     const md = el.querySelector(".markdone");
-    if (x.count === 1) md.remove(); else md.addEventListener("click", () => markDone(el, x));
+    md.addEventListener("click", () => markDone(el, x));
     el.querySelector(".chead").addEventListener("click", () => { if (el.classList.contains("done")) el.classList.toggle("peek"); });
     el.querySelector(".reward").addEventListener("click", (e) => {
       const f = el.querySelector(".fadl");
@@ -423,10 +429,8 @@
     el.querySelector(".num").textContent = "✓";
     const md = el.querySelector(".markdone");
     if (md) {
-      if (el.classList.contains("fcard")) {
-        md.classList.add("confirmed");
-        md.classList.remove("pulse"); void md.offsetWidth; md.classList.add("pulse"); // mjuk puls när du'an blir klar
-      } else md.hidden = true;
+      md.classList.add("confirmed");
+      md.classList.remove("pulse"); void md.offsetWidth; md.classList.add("pulse"); // mjuk puls när du'an blir klar
     }
     if (settings.mode === "focus" && x.nextPart) { // del av en sura: bläddra vidare direkt, utan paus
       if (items()[focusIdx] === x) go(1, undefined, true);
